@@ -11,10 +11,12 @@ import Cocoa
 @NSApplicationMain
 class AppDelegate: NSObject, NSApplicationDelegate {
 
-
-
 	func applicationDidFinishLaunching(_ aNotification: Notification) {
-		// Insert code here to initialize your application
+		do {
+			try createShaders()
+		} catch let error {
+			NSLog("\(error)")
+		}
 	}
 
 	func applicationWillTerminate(_ aNotification: Notification) {
