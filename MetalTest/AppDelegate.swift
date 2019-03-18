@@ -13,7 +13,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 	func applicationDidFinishLaunching(_ aNotification: Notification) {
 		do {
-			try createShaders()
+			let glsl = SkyShader(generator: SGGLSLShaderGen())
+			try glsl.generate()
 		} catch let error {
 			NSLog("\(error)")
 		}

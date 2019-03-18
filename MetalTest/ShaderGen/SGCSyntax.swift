@@ -15,28 +15,70 @@ class SGCReturnExpression: SGReturnExpression {
 
 class SGCExpression: SGExpression {
 	override func add(rhs: SGExpression) -> SGExpression {
-		return SGCExpression("\(self) + \(rhs)")
+		let l = type(of: self) == SGCComplexExpression.self
+			? "(\(self))"
+			: "\(self)"
+
+		let r = type(of: rhs) == SGCComplexExpression.self
+			? "(\(rhs))"
+			: "\(rhs)"
+
+		return SGCComplexExpression("\(l) + \(r)")
 	}
 
 	override func subtract(rhs: SGExpression) -> SGExpression {
-		return SGCExpression("\(self) - \(rhs)")
+		let l = type(of: self) == SGCComplexExpression.self
+			? "(\(self))"
+			: "\(self)"
+
+		let r = type(of: rhs) == SGCComplexExpression.self
+			? "(\(rhs))"
+			: "\(rhs)"
+
+		return SGCComplexExpression("\(l) - \(r)")
 	}
 
 	override func negative() -> SGExpression {
-		return SGCExpression("-\(self)")
+		if type(of: self) == SGCComplexExpression.self {
+			return SGCComplexExpression("-(\(self))")
+		}
+		return SGCComplexExpression("-\(self)")
 	}
 
 	override func multiply(rhs: SGExpression) -> SGExpression {
-		return SGCExpression("\(self) * \(rhs)")
+		let l = type(of: self) == SGCComplexExpression.self
+			? "(\(self))"
+			: "\(self)"
+
+		let r = type(of: rhs) == SGCComplexExpression.self
+			? "(\(rhs))"
+			: "\(rhs)"
+
+		return SGCComplexExpression("\(l) * \(r)")
 	}
 
 	override func divide(rhs: SGExpression) -> SGExpression {
-		return SGCExpression("\(self) / \(rhs)")
+		let l = type(of: self) == SGCComplexExpression.self
+			? "(\(self))"
+			: "\(self)"
+
+		let r = type(of: rhs) == SGCComplexExpression.self
+			? "(\(rhs))"
+			: "\(rhs)"
+
+		return SGCComplexExpression("\(l) / \(r)")
 	}
 
 	override func assign(rhs: SGExpression) -> SGExpression {
-		return SGCExpression("\(self) = \(rhs)")
+		if type(of: self) == SGCComplexExpression.self {
+			fatalError("Invalid usage of assign operator")
+		}
+		return SGCComplexExpression("\(self) = \(rhs)")
 	}
+}
+
+class SGCComplexExpression: SGCExpression {
+
 }
 
 class SGCParenthesesExpression: SGCExpression {
@@ -59,7 +101,7 @@ class SGCDoubleArgFunction: SGDoubleArgFunction, SGFunctionProtocol {
 	}
 }
 
-class SGCTripleArgFunction: SGDoubleArgFunction, SGFunctionProtocol {
+class SGCTripleArgFunction: SGTripleArgFunction, SGFunctionProtocol {
 	func call(_ args: SGExpression...) -> SGExpression {
 		assert(args.count == 3)
 		return SGCExpression("\(name)(\(args[0], args[1], args[2]))")

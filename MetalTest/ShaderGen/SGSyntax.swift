@@ -1,6 +1,6 @@
 import Foundation
 
-infix operator <^>: AssignmentPrecedence
+infix operator <<<>: AssignmentPrecedence
 
 class SGExpression {
 	private let expr: String
@@ -29,7 +29,7 @@ class SGExpression {
 		return lhs.divide(rhs: rhs)
 	}
 
-	static func ^(lhs: SGExpression, rhs: SGExpression) -> SGExpression {
+	static func <<(lhs: SGExpression, rhs: SGExpression) -> SGExpression {
 		return lhs.assign(rhs: rhs)
 	}
 
@@ -58,17 +58,17 @@ class SGExpression {
 	}
 }
 
-protocol SGShaderLine: CustomStringConvertible {
+protocol SGLine: CustomStringConvertible {
 
 }
 
-extension SGExpression: SGShaderLine {
+extension SGExpression: SGLine {
 	var description: String {
 		return expr
 	}
 }
 
-class SGDeclaraion: SGShaderLine {
+class SGDeclaraion: SGLine {
 	private let decl: String
 
 	init(_ decl: String) {
@@ -80,7 +80,7 @@ class SGDeclaraion: SGShaderLine {
 	}
 }
 
-class SGReturnExpression: SGShaderLine {
+class SGReturnExpression: SGLine {
 	init(_ expr: SGExpression) {
 
 	}
@@ -102,6 +102,42 @@ class SGFunction {
 	}
 }
 
+class SGLines: SGLine {
+	internal let lines: [SGLine]
+
+	init(_ lines: [SGLine]) {
+		self.lines = lines
+	}
+
+	var description: String {
+		fatalError("Not implemented")
+	}
+}
+
+class SGScope: SGLines {
+
+}
+
+class SGCLines: SGLines {
+	static func linesToString(_ lines: [SGLine]) -> String {
+		return lines.map {
+			type(of: $0) == SGScope.self
+				? "\($0.description)\n"
+				: "\($0.description);\n"
+			}.joined()
+	}
+
+	override var description: String {
+		return SGCLines.linesToString(lines)
+	}
+}
+
+class SGCScope: SGScope {
+	override var description: String {
+		return "{\n\(SGCLines.linesToString(lines))}"
+	}
+}
+
 class SGSingleArgFunction: SGFunction {
 
 }
@@ -113,3 +149,5 @@ class SGDoubleArgFunction: SGFunction {
 class SGTripleArgFunction: SGFunction {
 
 }
+
+typealias SGFunctionDefinition = (SGDeclaraion, SGScope)

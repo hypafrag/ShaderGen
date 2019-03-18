@@ -1,14 +1,16 @@
 import Foundation
 
-class SGGLSLShaderGen {
+class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 	typealias SingleArgFunction = SGCSingleArgFunction
 	typealias DoubleArgFunction = SGCDoubleArgFunction
 	typealias TripleArgFunction = SGCTripleArgFunction
 	typealias Expression = SGCExpression
 	typealias ReturnExpression = SGCReturnExpression
 	typealias ParenthesesExpression = SGCParenthesesExpression
+	typealias Lines = SGCLines
+	typealias Scope = SGCScope
 
-	private func precision(_ precision: Precision) -> String {
+	internal func precision(_ precision: Precision) -> String {
 		switch precision {
 		case .low:
 			return "lowp"
@@ -19,7 +21,7 @@ class SGGLSLShaderGen {
 		}
 	}
 
-	private func type(_ type: Type) -> String {
+	internal func type(_ type: Type) -> String {
 		switch type {
 		case .int:
 			return "int"
@@ -34,12 +36,21 @@ class SGGLSLShaderGen {
 		}
 	}
 
-	func create(variable: Symbol, with decl: SGVariableDeclaration) -> String {
+	internal func create(func name: Symbol, with decl: SGFuncDeclaration) -> String {
+		let returnType = "\(precision(decl.0)) \(type(decl.1))"
+		let args = decl.2.map { (p, r, name) -> String in
+			return create(variable: name, with: (p, r, nil))
+		}.joined(separator: ", ")
+
+		return "\(returnType) \(name)(\(args))"
+	}
+
+	internal func create(variable: Symbol, with decl: SGVariableDeclaration) -> String {
 		let (p, t, _) = decl
 		return "\(precision(p)) \(type(t)) \(variable)"
 	}
 
-	func create(varying: SGVariablesDeclaration) -> String {
+	internal func create(varying: SGVariablesDeclaration) -> String {
 		var result = ""
 		for (symbol, decl) in varying {
 			result.append("\t\tvarying \(create(variable: symbol, with: decl));\n")
@@ -47,27 +58,27 @@ class SGGLSLShaderGen {
 		return result
 	}
 
-	func create(int: IntT) -> String {
+	internal func create(int: IntT) -> String {
 		return "\(int)"
 	}
 
-	func create(real: RealT) -> String {
+	internal func create(real: RealT) -> String {
 		return "\(real)"
 	}
 
-	func create(vec2: Vec2RT) -> String {
+	internal func create(vec2: Vec2RT) -> String {
 		return "vec2(\(vec2.0), \(vec2.1))"
 	}
 
-	func create(vec3: Vec3RT) -> String {
+	internal func create(vec3: Vec3RT) -> String {
 		return "vec3(\(vec3.0), \(vec3.1), \(vec3.2))"
 	}
 
-	func create(vec4: Vec4RT) -> String {
+	internal func create(vec4: Vec4RT) -> String {
 		return "vec4(\(vec4.0), \(vec4.1), \(vec4.2), \(vec4.3))"
 	}
 
-	func create(value: Any, of type: Type) throws -> String {
+	internal func create(value: Any, of type: Type) throws -> String {
 		switch type {
 			case .int:
 				return create(int: value as! IntT)
@@ -82,11 +93,23 @@ class SGGLSLShaderGen {
 		}
 	}
 
-	func create(consts: SGConstsDeclaration) throws -> String {
+	internal func create(consts: SGConstsDefinition) throws -> String {
 		var result = ""
 		for (symbol, (p, t, v)) in consts {
 			result.append("\t\tconst \(precision(p)) \(type(t)) \(symbol) = \(try create(value: v, of: t));\n")
 		}
 		return result
+	}
+
+	func generate(shader: SGShader) throws {
+		var vsCode = ""
+		vsCode.append(contentsOf: create(varying: shader.vertexShaderIn()))
+		vsCode.append("\n")
+		vsCode.append(contentsOf: try create(consts: shader.globalConsts()))
+		vsCode.append("\n")
+		let functions = L(shader.functions().map{ (decl, body) -> [SGLine] in
+			return [decl, body]
+		}.reduce([], +))
+		vsCode.append(functions.description)
 	}
 }
