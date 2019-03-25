@@ -2,11 +2,11 @@ import Foundation
 import simd
 
 extension SGGLSLShaderGen: SGShaderSyntaxProtocol {
-	func V(_ name: Symbol) -> SGExpressionTokenProtocol {
+	func V(_ name: SGSymbol) -> SGExpressionTokenProtocol {
 		return Expression(name)
 	}
 
-	func VV(_ name: Symbol) -> SGVectorExpressionTokenProtocol {
+	func VV(_ name: SGSymbol) -> SGVectorExpressionTokenProtocol {
 		return VectorExpression(name)
 	}
 
@@ -14,19 +14,19 @@ extension SGGLSLShaderGen: SGShaderSyntaxProtocol {
 		return Expression(expr)
 	}
 
-	func VAR(_ p: Precision, _ t: Type, _ name: Symbol, _ value: Any) -> SGDeclaraionToken {
-		return SGDeclaraionToken(create(variable: name, with: (p, t, value)))
+	func VAR(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol, _ value: Any) -> SGDeclaraionToken {
+		return SGDeclaraionToken(define(variable: name, with: (p, t, value)))
 	}
 
-	func VAR(_ p: Precision, _ t: Type, _ name: Symbol) -> SGDeclaraionToken {
-		return SGDeclaraionToken(create(variable: name, with: (p, t, nil)))
+	func VAR(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol) -> SGDeclaraionToken {
+		return SGDeclaraionToken(define(variable: name, with: (p, t, nil)))
 	}
 
-	func F(_ name: Symbol) -> SGFunctionToken {
+	func F(_ name: SGSymbol) -> SGFunctionToken {
 		return SGFunctionToken(name)
 	}
 
-	func FUNC(_ p: Precision, _ t: Type, _ name: Symbol, _ args: [(Precision, Type, Symbol)]) -> SGFunctionDeclarationTokenProtocol {
+	func FUNC(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol, _ args: [(SGPrecision, SGType, SGSymbol)]) -> SGFunctionDeclarationTokenProtocol {
 		return SGGLSLFunctionDeclarationToken(name, (p, t, args))
 	}
 

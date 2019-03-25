@@ -11,7 +11,7 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 	typealias Lines = SGCLines
 	typealias Scope = SGCScope
 
-	internal static func precision(_ precision: Precision) -> String {
+	internal static func precision(_ precision: SGPrecision) -> String {
 		switch precision {
 		case .low:
 			return "lowp"
@@ -22,7 +22,7 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 		}
 	}
 
-	internal static func type(_ type: Type) -> String {
+	internal static func type(_ type: SGType) -> String {
 		switch type {
 		case .int:
 			return "int"
@@ -37,89 +37,70 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 		}
 	}
 
-	internal func create(variable: Symbol, with decl: SGVariableDeclaration) -> String {
+	internal func define(variable: SGSymbol, with decl: SGVariableDeclaration) -> String {
 		let (p, t, _) = decl
 		return "\(SGGLSLShaderGen.precision(p)) \(SGGLSLShaderGen.type(t)) \(variable)"
 	}
 
-	internal func create(varying: SGVariablesDeclaration) -> String {
+	internal func define(varying: SGVariablesDeclaration) -> String {
 		var result = ""
 		for (symbol, decl) in varying {
-			result.append("varying \(create(variable: symbol, with: decl));\n")
+			result.append("varying \(define(variable: symbol, with: decl));\n")
 		}
 		return result
 	}
 
-	internal func create(uniforms: SGVariablesDeclaration) -> String {
+	internal func define(uniforms: SGVariablesDeclaration) -> String {
 		var result = ""
 		for (symbol, decl) in uniforms {
-			result.append("uniform \(create(variable: symbol, with: decl));\n")
+			result.append("uniform \(define(variable: symbol, with: decl));\n")
 		}
 		return result
 	}
 
-	internal func create(int: IntT) -> String {
-		return "\(int)"
-	}
-
-	internal func create(real: RealT) -> String {
-		return "\(real)"
-	}
-
-	internal func create(vec2: Vec2RT) -> String {
-		return "vec2(\(vec2.0), \(vec2.1))"
-	}
-
-	internal func create(vec3: Vec3RT) -> String {
-		return "vec3(\(vec3.0), \(vec3.1), \(vec3.2))"
-	}
-
-	internal func create(vec4: Vec4RT) -> String {
-		return "vec4(\(vec4.0), \(vec4.1), \(vec4.2), \(vec4.3))"
-	}
-
-	internal func create(value: Any, of type: Type) throws -> String {
+	internal func define(value: Any, of type: SGType) throws -> String {
 		switch type {
 			case .int:
-				return create(int: value as! IntT)
+				return C(value as! Int).description
 			case .real:
-				return create(real: value as! RealT)
+				return C(value as! Float).description
 			case .vec2:
-				return create(vec2: value as! Vec2RT)
+				let vec2 = value as! SGVec2
+				return "vec2(\(vec2.0), \(vec2.1))"
 			case .vec3:
-				return create(vec3: value as! Vec3RT)
+				let vec3 = value as! SGVec3
+				return "vec3(\(vec3.0), \(vec3.1), \(vec3.2))"
 			case .vec4:
-				return create(vec4: value as! Vec4RT)
+				let vec4 = value as! SGVec4
+				return "vec4(\(vec4.0), \(vec4.1), \(vec4.2), \(vec4.3))"
 		}
 	}
 
-	internal func create(consts: SGConstsDefinition) throws -> String {
+	internal func define(consts: SGConstsDefinition) throws -> String {
 		var result = ""
 		for (symbol, (p, t, v)) in consts {
-			result.append("const \(SGGLSLShaderGen.precision(p)) \(SGGLSLShaderGen.type(t)) \(symbol) = \(try create(value: v, of: t));\n")
+			result.append("const \(SGGLSLShaderGen.precision(p)) \(SGGLSLShaderGen.type(t)) \(symbol) = \(try define(value: v, of: t));\n")
 		}
 		return result
 	}
 
-	func generate(shader: SGShader) throws -> String {
-		var vsCode = ""
+	func generate(shader: SGShader, uniforms: SGVariablesDeclaration, upstream: SGVariablesDeclaration, main: SGScopeProtocol) throws -> String {
+		var code = ""
 
-		let uniforms = shader.uniforms()
 		if !uniforms.isEmpty {
-			vsCode.append(contentsOf: create(uniforms: uniforms))
-			vsCode.append("\n")
+			code.append(contentsOf: define(uniforms: uniforms))
+			code.append("\n")
 		}
 
-		let vsIn = shader.vertexShaderIn()
-		if !vsIn.isEmpty {
-			vsCode.append(contentsOf: create(varying: vsIn))
-			vsCode.append("\n")
+		if !upstream.isEmpty {
+			code.append(contentsOf: define(varying: upstream))
+			code.append("\n")
 		}
 
 		let globConsts = shader.globalConsts()
 		if !globConsts.isEmpty {
-			vsCode.append(contentsOf: try create(consts: globConsts))
-			vsCode.append("\n")
+			code.append(contentsOf: try define(consts: globConsts))
+			code.append("\n")
 		}
 
 		let funcs = shader.functions()
@@ -127,15 +108,32 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 			let functions = L(funcs.map{ (decl, body) -> [SGTokenProtocol] in
 				return [decl, body]
 			}.reduce([], +))
-			vsCode.append(functions.description)
+			code.append(functions.description)
 		}
 
-		let vsFunction = L([
+		let mainDefinition = L([
 			SGGLSLVoidFunctionDeclarationToken("main", []),
-			shader.vertexFunction()
+			main
 		])
-		vsCode.append(vsFunction.description)
+		code.append(mainDefinition.description)
 
-		return vsCode
+		return code
+	}
+
+	func generate(shader: SGShader) throws -> SGShaderCode {
+		return SGGLSLShaderCode(
+			vsCode: try generate(
+				shader: shader,
+				uniforms: shader.vertexUniforms(),
+				upstream: shader.vertexIn(),
+				main: shader.vertexFunction()
+			),
+			fsCode: try generate(
+				shader: shader,
+				uniforms: shader.fragmentUniforms(),
+				upstream: shader.fragmentIn(),
+				main: shader.fragmentFunction()
+			)
+		)
 	}
 }

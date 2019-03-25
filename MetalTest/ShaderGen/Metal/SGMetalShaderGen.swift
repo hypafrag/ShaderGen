@@ -1,7 +1,7 @@
 import Foundation
 
 class SGMetalShaderGen {
-	func metalReal(for precision: Precision) -> String {
+	func metalReal(for precision: SGPrecision) -> SGSymbol {
 		switch precision {
 		case .low:
 			return "half"
@@ -12,7 +12,7 @@ class SGMetalShaderGen {
 		}
 	}
 
-	func metalSuffix(for type: Type) -> String {
+	func metalSuffix(for type: SGType) -> String {
 		switch type {
 		case .int:
 			return ""
@@ -27,7 +27,7 @@ class SGMetalShaderGen {
 		}
 	}
 
-	func metalType(_ type: Type, with precision: Precision) -> String {
+	func metalType(_ type: SGType, with precision: SGPrecision) -> String {
 		return "\(metalReal(for: precision))\(metalSuffix(for: type))"
 	}
 

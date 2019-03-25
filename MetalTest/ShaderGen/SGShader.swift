@@ -15,11 +15,11 @@ class SGShader {
 		return []
 	}
 
-	func vertexShaderIn() -> SGVariablesDeclaration {
+	func vertexIn() -> SGVariablesDeclaration {
 		return [:]
 	}
 
-	func uniforms() -> SGVariablesDeclaration {
+	func vertexUniforms() -> SGVariablesDeclaration {
 		return [:]
 	}
 
@@ -27,7 +27,19 @@ class SGShader {
 		return SGCScope([])
 	}
 
-	func generate() throws -> String {
+	func fragmentIn() -> SGVariablesDeclaration {
+		return [:]
+	}
+
+	func fragmentUniforms() -> SGVariablesDeclaration {
+		return [:]
+	}
+
+	func fragmentFunction() -> SGScopeProtocol {
+		return SGCScope([])
+	}
+
+	func generate() throws -> SGShaderCode {
 		return try generator.generate(shader: self)
 	}
 }

@@ -82,9 +82,9 @@ protocol SGFunctionProtocol {
 }
 
 class SGFunctionToken {
-	internal let name: Symbol
+	internal let name: SGSymbol
 
-	init(_ name: Symbol) {
+	init(_ name: SGSymbol) {
 		self.name = name
 	}
 }

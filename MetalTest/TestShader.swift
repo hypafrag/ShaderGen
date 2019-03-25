@@ -1,7 +1,7 @@
 import Foundation
 
 class TestShader: SGShader {
-	override func uniforms() -> SGVariablesDeclaration {
+	override func fragmentUniforms() -> SGVariablesDeclaration {
 		return [
 			"time": (.medium, .real, nil),
 			"mouse": (.medium, .vec2, nil),
@@ -9,7 +9,7 @@ class TestShader: SGShader {
 		]
 	}
 
-	override func vertexFunction() -> SGScopeProtocol {
+	override func fragmentFunction() -> SGScopeProtocol {
 		let time = V("time")
 		let resolution = VV("resolution")
 

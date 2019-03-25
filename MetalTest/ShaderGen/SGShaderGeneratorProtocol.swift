@@ -1,5 +1,5 @@
 import Foundation
 
 protocol SGShaderGeneratorProtocol: SGShaderSyntaxProtocol, SGShaderIntrinsicsProtocol {
-	func generate(shader: SGShader) throws -> String
+	func generate(shader: SGShader) throws -> SGShaderCode
 }

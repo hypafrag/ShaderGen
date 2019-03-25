@@ -1,11 +1,11 @@
 import Foundation
 
 extension SGShader: SGShaderSyntaxProtocol {
-	func V(_ name: Symbol) -> SGExpressionTokenProtocol {
+	func V(_ name: SGSymbol) -> SGExpressionTokenProtocol {
 		return generator.V(name)
 	}
 
-	func VV(_ name: Symbol) -> SGVectorExpressionTokenProtocol {
+	func VV(_ name: SGSymbol) -> SGVectorExpressionTokenProtocol {
 		return generator.VV(name)
 	}
 
@@ -13,19 +13,19 @@ extension SGShader: SGShaderSyntaxProtocol {
 		return generator.E(expr)
 	}
 
-	func VAR(_ p: Precision, _ t: Type, _ name: Symbol, _ value: Any) -> SGDeclaraionToken {
+	func VAR(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol, _ value: Any) -> SGDeclaraionToken {
 		return generator.VAR(p, t, name, value)
 	}
 
-	func VAR(_ p: Precision, _ t: Type, _ name: Symbol) -> SGDeclaraionToken {
+	func VAR(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol) -> SGDeclaraionToken {
 		return generator.VAR(p, t, name)
 	}
 
-	func F(_ name: Symbol) -> SGFunctionToken {
+	func F(_ name: SGSymbol) -> SGFunctionToken {
 		return generator.F(name)
 	}
 
-	func FUNC(_ p: Precision, _ t: Type, _ name: Symbol, _ args: [(Precision, Type, Symbol)]) -> SGFunctionDeclarationTokenProtocol {
+	func FUNC(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol, _ args: [(SGPrecision, SGType, SGSymbol)]) -> SGFunctionDeclarationTokenProtocol {
 		return generator.FUNC(p, t, name, args)
 	}
 
