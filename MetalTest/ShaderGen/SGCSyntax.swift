@@ -1,109 +1,166 @@
 import Foundation
 
-class SGCReturnExpression: SGReturnExpression {
-	private let expr: SGCExpression
+class SGCReturnExpressionToken: SGReturnExpressionTokenProtocol {
+	private let expr: SGCExpressionToken
 
-	init(_ expr: SGCExpression) {
+	init(_ expr: SGCExpressionToken) {
 		self.expr = expr
-		super.init(expr)
 	}
 
-	override var description: String {
+	var description: String {
 		return "return \(expr)"
 	}
 }
 
-class SGCExpression: SGExpression {
-	override func add(rhs: SGExpression) -> SGExpression {
-		let l = type(of: self) == SGCComplexExpression.self
+protocol SGCExpressionTokenProtocol: SGExpressionTokenProtocol {
+
+}
+
+extension SGCExpressionTokenProtocol {
+	func add(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+		let l = type(of: self) == SGCComplexExpressionToken.self
 			? "(\(self))"
 			: "\(self)"
 
-		let r = type(of: rhs) == SGCComplexExpression.self
+		let r = type(of: rhs) == SGCComplexExpressionToken.self
 			? "(\(rhs))"
 			: "\(rhs)"
 
-		return SGCComplexExpression("\(l) + \(r)")
+		return SGCComplexExpressionToken("\(l) + \(r)")
 	}
 
-	override func subtract(rhs: SGExpression) -> SGExpression {
-		let l = type(of: self) == SGCComplexExpression.self
+	func subtract(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+		let l = type(of: self) == SGCComplexExpressionToken.self
 			? "(\(self))"
 			: "\(self)"
 
-		let r = type(of: rhs) == SGCComplexExpression.self
+		let r = type(of: rhs) == SGCComplexExpressionToken.self
 			? "(\(rhs))"
 			: "\(rhs)"
 
-		return SGCComplexExpression("\(l) - \(r)")
+		return SGCComplexExpressionToken("\(l) - \(r)")
 	}
 
-	override func negative() -> SGExpression {
-		if type(of: self) == SGCComplexExpression.self {
-			return SGCComplexExpression("-(\(self))")
+	func negative() -> SGExpressionTokenProtocol {
+		if type(of: self) == SGCComplexExpressionToken.self {
+			return SGCComplexExpressionToken("-(\(self))")
 		}
-		return SGCComplexExpression("-\(self)")
+		return SGCComplexExpressionToken("-\(self)")
 	}
 
-	override func multiply(rhs: SGExpression) -> SGExpression {
-		let l = type(of: self) == SGCComplexExpression.self
+	func multiply(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+		let l = type(of: self) == SGCComplexExpressionToken.self
 			? "(\(self))"
 			: "\(self)"
 
-		let r = type(of: rhs) == SGCComplexExpression.self
+		let r = type(of: rhs) == SGCComplexExpressionToken.self
 			? "(\(rhs))"
 			: "\(rhs)"
 
-		return SGCComplexExpression("\(l) * \(r)")
+		return SGCComplexExpressionToken("\(l) * \(r)")
 	}
 
-	override func divide(rhs: SGExpression) -> SGExpression {
-		let l = type(of: self) == SGCComplexExpression.self
+	func divide(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+		let l = type(of: self) == SGCComplexExpressionToken.self
 			? "(\(self))"
 			: "\(self)"
 
-		let r = type(of: rhs) == SGCComplexExpression.self
+		let r = type(of: rhs) == SGCComplexExpressionToken.self
 			? "(\(rhs))"
 			: "\(rhs)"
 
-		return SGCComplexExpression("\(l) / \(r)")
+		return SGCComplexExpressionToken("\(l) / \(r)")
 	}
 
-	override func assign(rhs: SGExpression) -> SGExpression {
-		if type(of: self) == SGCComplexExpression.self {
+	func assign(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+		if type(of: self) == SGCComplexExpressionToken.self {
 			fatalError("Invalid usage of assign operator")
 		}
-		return SGCComplexExpression("\(self) = \(rhs)")
+		return SGCComplexExpressionToken("\(self) = \(rhs)")
 	}
 }
 
-class SGCComplexExpression: SGCExpression {
+class SGCExpressionToken: SGCExpressionTokenProtocol {
+	var description: String {
+		return expr
+	}
+
+	private let expr: String
+
+	init(_ expr: String) {
+		self.expr = expr
+	}
+}
+
+class SGCVectorExpressionToken: SGVectorExpressionTokenProtocol, SGCExpressionTokenProtocol {
+	var description: String {
+		return expr
+	}
+
+	private let expr: String
+
+	init(_ expr: String) {
+		self.expr = expr
+	}
+
+	var x: SGExpressionTokenProtocol {
+		return SGCExpressionToken("\(self).x")
+	}
+
+	var y: SGExpressionTokenProtocol {
+		return SGCExpressionToken("\(self).y")
+	}
+
+	var z: SGExpressionTokenProtocol {
+		return SGCExpressionToken("\(self).z")
+	}
+
+	var w: SGExpressionTokenProtocol {
+		return SGCExpressionToken("\(self).w")
+	}
+
+	var xy: SGVector2ExpressionTokenProtocol {
+		return SGCVectorExpressionToken("\(self).xy")
+	}
+
+	var yx: SGVector2ExpressionTokenProtocol {
+		return SGCVectorExpressionToken("\(self).yx")
+	}
+}
+
+class SGCComplexExpressionToken: SGCExpressionToken {
 
 }
 
-class SGCParenthesesExpression: SGCExpression {
-	init(_ expr: SGCExpression) {
+class SGCParenthesesExpression: SGCExpressionToken {
+	init(_ expr: SGCExpressionToken) {
 		super.init("(\(expr))")
 	}
 }
 
+class SGCScope: SGScope {
+	override var description: String {
+		return "{\n\(SGCLines.linesToString(lines))}"
+	}
+}
+
 class SGCSingleArgFunction: SGSingleArgFunction, SGFunctionProtocol {
-	func call(_ args: SGExpression...) -> SGExpression {
+	func call(_ args: SGExpressionTokenProtocol...) -> SGExpressionTokenProtocol {
 		assert(args.count == 1)
-		return SGCExpression("\(name)(\(args[0]))")
+		return SGCExpressionToken("\(name)(\(args[0]))")
 	}
 }
 
 class SGCDoubleArgFunction: SGDoubleArgFunction, SGFunctionProtocol {
-	func call(_ args: SGExpression...) -> SGExpression {
+	func call(_ args: SGExpressionTokenProtocol...) -> SGExpressionTokenProtocol {
 		assert(args.count == 2)
-		return SGCExpression("\(name)(\(args[0], args[1]))")
+		return SGCExpressionToken("\(name)(\(args[0]), \(args[1]))")
 	}
 }
 
 class SGCTripleArgFunction: SGTripleArgFunction, SGFunctionProtocol {
-	func call(_ args: SGExpression...) -> SGExpression {
+	func call(_ args: SGExpressionTokenProtocol...) -> SGExpressionTokenProtocol {
 		assert(args.count == 3)
-		return SGCExpression("\(name)(\(args[0], args[1], args[2]))")
+		return SGCExpressionToken("\(name)(\(args[0]), \(args[1]), \(args[2]))")
 	}
 }

@@ -19,7 +19,15 @@ class SGShader {
 		return [:]
 	}
 
-	func generate() throws {
-		try generator.generate(shader: self)
+	func uniforms() -> SGVariablesDeclaration {
+		return [:]
+	}
+
+	func vertexFunction() -> SGScope {
+		return SGCScope([])
+	}
+
+	func generate() throws -> String {
+		return try generator.generate(shader: self)
 	}
 }

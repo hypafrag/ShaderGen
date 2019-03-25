@@ -32,10 +32,10 @@ vertex VertexVSOut vs(const VertexVSIn vertexIn [[stage_in]]/*,
 	return vertexOut;
 }
 
-fragment half4 fs(VertexVSOut vertexIn [[stage_in]],
+fragment half4 fs(VertexVSOut fragIn [[stage_in]],
 				  sampler sampler2d [[sampler(0)]],
 				  texture2d<float> texture [[texture(0)]]) {
-	float4 color = fromGamma(texture.sample(sampler2d, vertexIn.uv));
+	float4 color = fromGamma(texture.sample(sampler2d, fragIn.uv));
 	return half4(color.r, color.g, color.b, 1);
 //	return half4(0, 0, 1, 1);
 }

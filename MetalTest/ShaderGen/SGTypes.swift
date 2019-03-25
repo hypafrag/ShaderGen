@@ -26,7 +26,8 @@ typealias SGVariableDeclaration = (Precision, Type, Any?)
 typealias SGVariablesDeclaration = [Symbol: SGVariableDeclaration]
 typealias SGConstDefinition = (Precision, Type, Any)
 typealias SGConstsDefinition = [Symbol: SGConstDefinition]
-typealias SGFuncDeclaration = (Precision, Type, [(Precision, Type, Symbol)])
+typealias SGFuncArgsDeclaration = [(Precision, Type, Symbol)]
+typealias SGFuncDeclaration = (Precision, Type, SGFuncArgsDeclaration)
 
 //func swiftType(_ type: Type) -> Any {
 //	switch type {

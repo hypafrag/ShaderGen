@@ -1,11 +1,3 @@
-//
-//  RenderModel.swift
-//  MetalTest
-//
-//  Created by Dmitry Dyachenko on 10/03/2019.
-//  Copyright © 2019 coons.club. All rights reserved.
-//
-
 import Metal
 
 protocol RenderModel {

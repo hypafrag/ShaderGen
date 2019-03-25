@@ -7,11 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7A36EB0F22480F8500C67507 /* TestShader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A36EB0E22480F8500C67507 /* TestShader.swift */; };
 		7A49E70C224016AF00E222D4 /* SGShader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A49E70B224016AF00E222D4 /* SGShader.swift */; };
 		7A49E710224017D600E222D4 /* SGShaderGeneratorProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A49E70F224017D600E222D4 /* SGShaderGeneratorProtocol.swift */; };
 		7A49E7122240196E00E222D4 /* SGShader+Syntax.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A49E7112240196E00E222D4 /* SGShader+Syntax.swift */; };
 		7A49E7142240198F00E222D4 /* SGShader+Intrinsics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A49E7132240198F00E222D4 /* SGShader+Intrinsics.swift */; };
 		7A49E7172240282C00E222D4 /* SGMetalShaderGen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A49E7162240282C00E222D4 /* SGMetalShaderGen.swift */; };
+		7A9979C722459505008DC9FE /* SGGLSLSyntax.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A9979C622459505008DC9FE /* SGGLSLSyntax.swift */; };
 		7AAD4106223582C90062E0BD /* coon.png in Resources */ = {isa = PBXBuildFile; fileRef = 7AAD4105223582C90062E0BD /* coon.png */; };
 		7ACD4FD122382D2900DF06A3 /* Sky.metal in Sources */ = {isa = PBXBuildFile; fileRef = 7ACD4FD022382D2900DF06A3 /* Sky.metal */; };
 		7ACD4FD722383BD400DF06A3 /* SGTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ACD4FD622383BD400DF06A3 /* SGTypes.swift */; };
@@ -33,11 +35,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		7A36EB0E22480F8500C67507 /* TestShader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestShader.swift; sourceTree = "<group>"; };
 		7A49E70B224016AF00E222D4 /* SGShader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SGShader.swift; sourceTree = "<group>"; };
 		7A49E70F224017D600E222D4 /* SGShaderGeneratorProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SGShaderGeneratorProtocol.swift; sourceTree = "<group>"; };
 		7A49E7112240196E00E222D4 /* SGShader+Syntax.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SGShader+Syntax.swift"; sourceTree = "<group>"; };
 		7A49E7132240198F00E222D4 /* SGShader+Intrinsics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SGShader+Intrinsics.swift"; sourceTree = "<group>"; };
 		7A49E7162240282C00E222D4 /* SGMetalShaderGen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SGMetalShaderGen.swift; sourceTree = "<group>"; };
+		7A9979C622459505008DC9FE /* SGGLSLSyntax.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SGGLSLSyntax.swift; sourceTree = "<group>"; };
 		7AAD4105223582C90062E0BD /* coon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = coon.png; path = ../../../Downloads/coon.png; sourceTree = "<group>"; };
 		7ACD4FD022382D2900DF06A3 /* Sky.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Sky.metal; sourceTree = "<group>"; };
 		7ACD4FD222382D5600DF06A3 /* Sky.vert */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.glsl; path = Sky.vert; sourceTree = "<group>"; };
@@ -106,6 +110,7 @@
 				7ACD4FDE223ED05600DF06A3 /* SGGLSLShaderGen.swift */,
 				7ACD4FE4223EFB5500DF06A3 /* SGGLSLShaderGen+Intrinsics.swift */,
 				7ACD4FE6223EFC9F00DF06A3 /* SGGLSLShaderGen+Syntax.swift */,
+				7A9979C622459505008DC9FE /* SGGLSLSyntax.swift */,
 			);
 			path = GLSL;
 			sourceTree = "<group>";
@@ -144,6 +149,7 @@
 				7AEDFF5D223433F4006C047C /* Rectangle.swift */,
 				7AEDFF5F22343587006C047C /* RenderModel.swift */,
 				7ACD4FEA223EFDFC00DF06A3 /* SkyShader.swift */,
+				7A36EB0E22480F8500C67507 /* TestShader.swift */,
 			);
 			path = MetalTest;
 			sourceTree = "<group>";
@@ -181,6 +187,11 @@
 					7AEDFF4922342C72006C047C = {
 						CreatedOnToolsVersion = 10.1;
 						LastSwiftMigration = 1010;
+						SystemCapabilities = {
+							com.apple.Sandbox = {
+								enabled = 0;
+							};
+						};
 					};
 				};
 			};
@@ -222,12 +233,14 @@
 			files = (
 				7ACD4FE5223EFB5500DF06A3 /* SGGLSLShaderGen+Intrinsics.swift in Sources */,
 				7AEDFF5E223433F4006C047C /* Rectangle.swift in Sources */,
+				7A36EB0F22480F8500C67507 /* TestShader.swift in Sources */,
 				7ACD4FDF223ED05600DF06A3 /* SGGLSLShaderGen.swift in Sources */,
 				7ACD4FE9223EFCD700DF06A3 /* SGShaderSyntaxProtocol.swift in Sources */,
 				7ACD4FE1223EDFA800DF06A3 /* SGSyntax.swift in Sources */,
 				7AEDFF6022343587006C047C /* RenderModel.swift in Sources */,
 				7ACD4FE3223EE3F400DF06A3 /* SGShaderIntrinsicsProtocol.swift in Sources */,
 				7ACD4FE7223EFC9F00DF06A3 /* SGGLSLShaderGen+Syntax.swift in Sources */,
+				7A9979C722459505008DC9FE /* SGGLSLSyntax.swift in Sources */,
 				7A49E710224017D600E222D4 /* SGShaderGeneratorProtocol.swift in Sources */,
 				7AEDFF5022342C72006C047C /* ViewController.swift in Sources */,
 				7AEDFF622234391C006C047C /* Shaders.metal in Sources */,
@@ -377,7 +390,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = MetalTest/MetalTest.entitlements;
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -400,7 +412,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = MetalTest/MetalTest.entitlements;
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;

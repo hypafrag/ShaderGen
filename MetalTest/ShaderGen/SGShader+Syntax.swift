@@ -1,55 +1,88 @@
 import Foundation
 
 extension SGShader: SGShaderSyntaxProtocol {
-	func V(_ name: Symbol) -> SGExpression {
+	func V(_ name: Symbol) -> SGExpressionTokenProtocol {
 		return generator.V(name)
 	}
 
-	func E(_ expr: String) -> SGExpression {
+	func VV(_ name: Symbol) -> SGVectorExpressionTokenProtocol {
+		return generator.VV(name)
+	}
+
+	func E(_ expr: String) -> SGExpressionTokenProtocol {
 		return generator.E(expr)
 	}
 
-	func VAR(_ p: Precision, _ t: Type, _ name: Symbol, _ value: Any) -> SGDeclaraion {
+	func VAR(_ p: Precision, _ t: Type, _ name: Symbol, _ value: Any) -> SGDeclaraionToken {
 		return generator.VAR(p, t, name, value)
 	}
 
-	func VAR(_ p: Precision, _ t: Type, _ name: Symbol) -> SGDeclaraion {
+	func VAR(_ p: Precision, _ t: Type, _ name: Symbol) -> SGDeclaraionToken {
 		return generator.VAR(p, t, name)
 	}
 
-	func F(_ name: Symbol) -> SGFunction {
+	func F(_ name: Symbol) -> SGFunctionToken {
 		return generator.F(name)
 	}
 
-	func FUNC(_ p: Precision, _ t: Type, _ name: Symbol, _ args: [(Precision, Type, Symbol)]) -> SGDeclaraion {
+	func FUNC(_ p: Precision, _ t: Type, _ name: Symbol, _ args: [(Precision, Type, Symbol)]) -> SGFunctionDeclarationTokenProtocol {
 		return generator.FUNC(p, t, name, args)
 	}
 
-	func C(_ float: Float) -> SGExpression {
+	func C(_ float: Float) -> SGExpressionTokenProtocol {
 		return generator.C(float)
 	}
 
-	func C(_ int: Int) -> SGExpression {
+	func C(_ int: Int) -> SGExpressionTokenProtocol {
 		return generator.C(int)
 	}
 
-	func C(_ str: String) -> SGExpression {
+	func C(_ str: String) -> SGExpressionTokenProtocol {
 		return generator.C(str)
 	}
 
-	func P(_ expr: SGExpression) -> SGExpression {
+	func CV2(_ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+		return generator.CV2(x, y)
+	}
+
+	func CV3(_ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+		return generator.CV3(x, y, z)
+	}
+
+	func CV4(xyz: SGExpressionTokenProtocol, w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+		return generator.CV4(xyz:xyz, w:w)
+	}
+
+	func CV4(_ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol, _ w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+		return generator.CV4(x, y, z, w)
+	}
+
+
+	func P(_ expr: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
 		return generator.P(expr)
 	}
 
-	func L(_ lines: [SGLine]) -> SGLines {
+	func L(_ lines: [SGTokenProtocol]) -> SGLines {
 		return generator.L(lines)
 	}
 
-	func S(_ lines: [SGLine]) -> SGScope {
+	func S(_ lines: [SGTokenProtocol]) -> SGScope {
 		return generator.S(lines)
 	}
 
-	func RETURN(_ expr: SGExpression) -> SGReturnExpression {
+	func RETURN(_ expr: SGExpressionTokenProtocol) -> SGReturnExpressionTokenProtocol {
 		return generator.RETURN(expr)
+	}
+
+	var SGPosition: SGVectorExpressionTokenProtocol {
+		return generator.SGPosition
+	}
+
+	var SGFragPosition: SGVectorExpressionTokenProtocol {
+		return generator.SGFragPosition
+	}
+
+	var SGFragColor: SGVectorExpressionTokenProtocol {
+		return generator.SGFragColor
 	}
 }

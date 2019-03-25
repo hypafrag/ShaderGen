@@ -1,7 +1,7 @@
 import Foundation
 
 class SkyShader: SGShader {
-	func sunIntensity() -> (SGDeclaraion, SGScope) {
+	func sunIntensity() -> (SGFunctionDeclarationTokenProtocol, SGScope) {
 		let EE = V("EE")
 		let e = V("e")
 		let cutoffAngle = V("cutoffAngle")
@@ -14,7 +14,7 @@ class SkyShader: SGShader {
 			S([
 				VAR(.medium, .real, "\(zenithAngleCos)"),
 
-				zenithAngleCos << clamp(zenithAngleCosIn, C(-1.0), C(1.0)),
+				zenithAngleCos <- clamp(zenithAngleCosIn, C(-1.0), C(1.0)),
 				RETURN(EE * max(C(0.0), C(1.0) - pow(e, -((cutoffAngle - acos(zenithAngleCos)) / steepness))))
 			])
 		)
@@ -81,5 +81,14 @@ class SkyShader: SGShader {
 			"vBetaM": (.medium, .vec3, nil),
 			"vSunE": (.medium, .real, nil),
 		]
+	}
+
+	override func vertexFunction() -> SGScope {
+		return S([
+			SGPosition.x <- C(1.0),
+			SGPosition.y <- C(2.0),
+			SGPosition.z <- C(3.0),
+			SGPosition.w <- C(4.0),
+		])
 	}
 }

@@ -13,8 +13,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 	func applicationDidFinishLaunching(_ aNotification: Notification) {
 		do {
-			let glsl = SkyShader(generator: SGGLSLShaderGen())
-			try glsl.generate()
+			let glsl = TestShader(generator: SGGLSLShaderGen())
+			let code = try glsl.generate()
+			do {
+				try code.write(to: URL(fileURLWithPath: "/Users/hypafrag/Desktop/vs.glsl"), atomically: true, encoding: .utf8)
+			} catch let error {
+				NSLog("\(error)")
+			}
+			NSLog(code)
 		} catch let error {
 			NSLog("\(error)")
 		}
