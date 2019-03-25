@@ -19,8 +19,8 @@ protocol SGShaderSyntaxProtocol {
 	func CV4(_ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol, _ w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
 
 	func P(_ expr: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func L(_ lines: [SGTokenProtocol]) -> SGLines
-	func S(_ lines: [SGTokenProtocol]) -> SGScope
+	func L(_ lines: [SGTokenProtocol]) -> SGLinesProtocol
+	func S(_ lines: [SGTokenProtocol]) -> SGScopeProtocol
 	func RETURN(_ expr: SGExpressionTokenProtocol) -> SGReturnExpressionTokenProtocol
 
 	var SGPosition: SGVectorExpressionTokenProtocol { get }

@@ -89,34 +89,12 @@ class SGFunctionToken {
 	}
 }
 
-class SGLines: SGTokenProtocol {
-	internal let lines: [SGTokenProtocol]
-
-	init(_ lines: [SGTokenProtocol]) {
-		self.lines = lines
-	}
-
-	var description: String {
-		fatalError("Not implemented")
-	}
-}
-
-class SGScope: SGLines {
+protocol SGLinesProtocol: SGTokenProtocol {
 
 }
 
-class SGCLines: SGLines {
-	static func linesToString(_ lines: [SGTokenProtocol]) -> String {
-		return lines.map {
-			$0 is SGScope || $0 is SGFunctionDeclarationTokenProtocol
-				? "\($0.description)\n"
-				: "\($0.description);\n"
-			}.joined()
-	}
+protocol SGScopeProtocol: SGLinesProtocol {
 
-	override var description: String {
-		return SGCLines.linesToString(lines)
-	}
 }
 
 class SGSingleArgFunction: SGFunctionToken {
@@ -131,4 +109,4 @@ class SGTripleArgFunction: SGFunctionToken {
 
 }
 
-typealias SGFunctionDefinition = (SGFunctionDeclarationTokenProtocol, SGScope)
+typealias SGFunctionDefinition = (SGFunctionDeclarationTokenProtocol, SGScopeProtocol)

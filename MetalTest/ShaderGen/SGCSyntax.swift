@@ -138,9 +138,29 @@ class SGCParenthesesExpression: SGCExpressionToken {
 	}
 }
 
-class SGCScope: SGScope {
+class SGCScope: SGCLines, SGScopeProtocol {
 	override var description: String {
 		return "{\n\(SGCLines.linesToString(lines))}"
+	}
+}
+
+class SGCLines: SGLinesProtocol {
+	fileprivate let lines: [SGTokenProtocol]
+
+	init(_ lines: [SGTokenProtocol]) {
+		self.lines = lines
+	}
+
+	fileprivate static func linesToString(_ lines: [SGTokenProtocol]) -> String {
+		return lines.map {
+			$0 is SGScopeProtocol || $0 is SGFunctionDeclarationTokenProtocol
+				? "\($0.description)\n"
+				: "\($0.description);\n"
+			}.joined()
+	}
+
+	var description: String {
+		return SGCLines.linesToString(lines)
 	}
 }
 

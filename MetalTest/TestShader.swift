@@ -9,7 +9,7 @@ class TestShader: SGShader {
 		]
 	}
 
-	override func vertexFunction() -> SGScope {
+	override func vertexFunction() -> SGScopeProtocol {
 		let time = V("time")
 		let resolution = VV("resolution")
 

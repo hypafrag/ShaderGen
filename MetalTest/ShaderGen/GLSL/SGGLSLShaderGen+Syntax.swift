@@ -62,11 +62,11 @@ extension SGGLSLShaderGen: SGShaderSyntaxProtocol {
 		return ParenthesesExpression(expr as! Expression)
 	}
 
-	func L(_ lines: [SGTokenProtocol]) -> SGLines {
+	func L(_ lines: [SGTokenProtocol]) -> SGLinesProtocol {
 		return Lines(lines)
 	}
 
-	func S(_ lines: [SGTokenProtocol]) -> SGScope {
+	func S(_ lines: [SGTokenProtocol]) -> SGScopeProtocol {
 		return Scope(lines)
 	}
 

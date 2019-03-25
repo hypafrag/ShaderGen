@@ -1,7 +1,7 @@
 import Foundation
 
 class SkyShader: SGShader {
-	func sunIntensity() -> (SGFunctionDeclarationTokenProtocol, SGScope) {
+	func sunIntensity() -> (SGFunctionDeclarationTokenProtocol, SGScopeProtocol) {
 		let EE = V("EE")
 		let e = V("e")
 		let cutoffAngle = V("cutoffAngle")
@@ -83,7 +83,7 @@ class SkyShader: SGShader {
 		]
 	}
 
-	override func vertexFunction() -> SGScope {
+	override func vertexFunction() -> SGScopeProtocol {
 		return S([
 			SGPosition.x <- C(1.0),
 			SGPosition.y <- C(2.0),

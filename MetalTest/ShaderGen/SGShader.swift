@@ -23,7 +23,7 @@ class SGShader {
 		return [:]
 	}
 
-	func vertexFunction() -> SGScope {
+	func vertexFunction() -> SGScopeProtocol {
 		return SGCScope([])
 	}
 

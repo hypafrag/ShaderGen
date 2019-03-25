@@ -62,11 +62,11 @@ extension SGShader: SGShaderSyntaxProtocol {
 		return generator.P(expr)
 	}
 
-	func L(_ lines: [SGTokenProtocol]) -> SGLines {
+	func L(_ lines: [SGTokenProtocol]) -> SGLinesProtocol {
 		return generator.L(lines)
 	}
 
-	func S(_ lines: [SGTokenProtocol]) -> SGScope {
+	func S(_ lines: [SGTokenProtocol]) -> SGScopeProtocol {
 		return generator.S(lines)
 	}
 
