@@ -42,10 +42,10 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 		return "\(SGGLSLShaderGen.precision(p)) \(SGGLSLShaderGen.type(t)) \(variable)"
 	}
 
-	internal func define(varying: SGVariablesDeclaration) -> String {
+	internal func define(varying: SGVaryingsDeclaration) -> String {
 		var result = ""
 		for (symbol, decl) in varying {
-			result.append("varying \(define(variable: symbol, with: decl));\n")
+			result.append("varying \(define(variable: symbol, with: (decl.0, decl.1, nil)));\n")
 		}
 		return result
 	}
@@ -84,7 +84,7 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 		return result
 	}
 
-	func generate(shader: SGShader, uniforms: SGVariablesDeclaration, upstream: SGVariablesDeclaration, main: SGScopeProtocol) throws -> String {
+	func generate(shader: SGShader, uniforms: SGVariablesDeclaration, upstream: SGVaryingsDeclaration, main: SGScopeProtocol) throws -> String {
 		var code = ""
 
 		if !uniforms.isEmpty {

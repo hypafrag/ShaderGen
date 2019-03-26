@@ -72,7 +72,7 @@ class SkyShader: SGShader {
 		]
 	}
 
-	override func vertexIn() -> SGVariablesDeclaration {
+	override func vertexIn() -> SGVaryingsDeclaration {
 		return [
 			"vWorldPosition": (.medium, .vec3, nil),
 			"vSunDirection": (.medium, .vec3, nil),

@@ -21,10 +21,20 @@ enum SGPrecision: Int {
 	case high
 }
 
+enum SGVaryingSemantics: Int {
+	case position
+}
+
 typealias SGSymbol = String
+
 typealias SGVariableDeclaration = (SGPrecision, SGType, Any?)
 typealias SGVariablesDeclaration = [SGSymbol: SGVariableDeclaration]
+
+typealias SGVaryingDeclaration = (SGPrecision, SGType, SGVaryingSemantics?)
+typealias SGVaryingsDeclaration = [SGSymbol: SGVaryingDeclaration]
+
 typealias SGConstDefinition = (SGPrecision, SGType, Any)
 typealias SGConstsDefinition = [SGSymbol: SGConstDefinition]
+
 typealias SGFuncArgsDeclaration = [(SGPrecision, SGType, SGSymbol)]
 typealias SGFuncDeclaration = (SGPrecision, SGType, SGFuncArgsDeclaration)

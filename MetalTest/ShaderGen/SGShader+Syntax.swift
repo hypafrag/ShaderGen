@@ -41,20 +41,20 @@ extension SGShader: SGShaderSyntaxProtocol {
 		return generator.C(str)
 	}
 
-	func CV2(_ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
-		return generator.CV2(x, y)
+	func CV2(_ p: SGPrecision, _ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+		return generator.CV2(p, x, y)
 	}
 
-	func CV3(_ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
-		return generator.CV3(x, y, z)
+	func CV3(_ p: SGPrecision, _ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+		return generator.CV3(p, x, y, z)
 	}
 
-	func CV4(xyz: SGExpressionTokenProtocol, w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
-		return generator.CV4(xyz:xyz, w:w)
+	func CV4(_ p: SGPrecision, xyz: SGExpressionTokenProtocol, w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+		return generator.CV4(p, xyz:xyz, w:w)
 	}
 
-	func CV4(_ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol, _ w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
-		return generator.CV4(x, y, z, w)
+	func CV4(_ p: SGPrecision, _ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol, _ w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+		return generator.CV4(p, x, y, z, w)
 	}
 
 

@@ -22,7 +22,7 @@ class TestShader: SGShader {
 
 			p <- (SGFragPosition.xy * C(2.0) - resolution) / min(resolution.x, resolution.y),
 			l <- C(0.1) * abs(sin(time)) / length(p),
-			SGFragColor <- CV4(xyz: CV3(l, l, l), w: C(2.0))
+			SGFragColor <- CV4(.medium, xyz: CV3(.medium, l, l, l), w: C(2.0))
 		])
 	}
 }

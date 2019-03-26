@@ -42,19 +42,19 @@ extension SGGLSLShaderGen: SGShaderSyntaxProtocol {
 		return Expression("\"\(str)\"")
 	}
 
-	func CV2(_ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func CV2(_ p: SGPrecision, _ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
 		return Expression("vec2(\(x), \(y))")
 	}
 
-	func CV3(_ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func CV3(_ p: SGPrecision, _ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
 		return Expression("vec3(\(x), \(y), \(z))")
 	}
 
-	func CV4(xyz: SGExpressionTokenProtocol, w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func CV4(_ p: SGPrecision, xyz: SGExpressionTokenProtocol, w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
 		return Expression("vec4(\(xyz), \(w))")
 	}
 
-	func CV4(_ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol, _ w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func CV4(_ p: SGPrecision, _ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol, _ w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
 		return Expression("vec4(\(x), \(y), \(z), \(w))")
 	}
 

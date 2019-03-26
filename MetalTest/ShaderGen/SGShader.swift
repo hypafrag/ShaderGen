@@ -15,7 +15,7 @@ class SGShader {
 		return []
 	}
 
-	func vertexIn() -> SGVariablesDeclaration {
+	func vertexIn() -> SGVaryingsDeclaration {
 		return [:]
 	}
 
@@ -27,7 +27,7 @@ class SGShader {
 		return SGCScope([])
 	}
 
-	func fragmentIn() -> SGVariablesDeclaration {
+	func fragmentIn() -> SGVaryingsDeclaration {
 		return [:]
 	}
 
