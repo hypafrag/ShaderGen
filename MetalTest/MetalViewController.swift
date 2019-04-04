@@ -1,15 +1,7 @@
-//
-//  ViewController.swift
-//  MetalTest
-//
-//  Created by Dmitry Dyachenko on 10/03/2019.
-//  Copyright © 2019 coons.club. All rights reserved.
-//
-
 import Cocoa
 import MetalKit
 
-class ViewController: NSViewController {
+class MetalViewController: NSViewController {
 
 	@IBOutlet var metalView: MTKView!
 
@@ -57,7 +49,7 @@ class ViewController: NSViewController {
 	}
 }
 
-extension ViewController: MTKViewDelegate {
+extension MetalViewController: MTKViewDelegate {
 	func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
 		
 	}

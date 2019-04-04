@@ -1,26 +1,27 @@
 import simd
 import Metal
 import MetalKit
+import GLKit
 
 typealias Vertex = (float3, float2)
 
 private let Vertices: [Vertex] = [
 	(
-		float3(-0.5, 0.5, 0.0),
-		float2(0.0, 0.0)
-	), (
 		float3(-0.5, -0.5, 0.0),
 		float2(0.0, 8.0)
 	), (
-		float3(0.5, -0.5, 0.0),
-		float2(8.0, 8.0)
+		float3(-0.5, 0.5, 0.0),
+		float2(0.0, 0.0)
 	), (
 		float3(0.5, 0.5, 0.0),
 		float2(8.0, 0.0)
+	), (
+		float3(0.5, -0.5, 0.0),
+		float2(8.0, 8.0)
 	)
 ]
 
-private let Indices: [Int16] = [
+private let Indices: [UInt16] = [
 	0, 1, 2,
 	2, 3, 0
 ]
@@ -48,7 +49,7 @@ class Rectangle: RenderModel {
 		texture.replace(region: MTLRegionMake2D(0, 0, 2, 2), mipmapLevel: 0, withBytes: bitmap, bytesPerRow: MemoryLayout<UInt32>.stride * 2)
 
 		vertexBuffer = device.makeBuffer(bytes: Vertices, length: Vertices.count * MemoryLayout<Vertex>.stride, options: [])
-		indexBuffer = device.makeBuffer(bytes: Indices, length: Indices.count * MemoryLayout<Int16>.stride, options: [])
+		indexBuffer = device.makeBuffer(bytes: Indices, length: Indices.count * MemoryLayout<UInt16>.stride, options: [])
 
 		let vd = MTLVertexDescriptor()
 		vd.attributes[0].format = .float3
@@ -83,5 +84,214 @@ class Rectangle: RenderModel {
 		encoder.setFragmentSamplerState(samplerState, index: 0)
 		encoder.setFragmentTexture(texture, index: 0)
 		encoder.drawIndexedPrimitives(type: .triangle, indexCount: Indices.count, indexType: .uint16, indexBuffer: indexBuffer, indexBufferOffset: 0)
+	}
+}
+
+//fileprivate let vsCode = """
+//#version 330
+//
+//in vec3 pos;
+//
+//void main()
+//{
+//gl_Position = vec4(pos, 1.0);
+//}
+//
+//"""
+//
+//fileprivate let fsCode = """
+//#version 330
+//
+//out vec4 fragColor;
+//
+//void main()
+//{
+//fragColor = vec4(0.0, 1.0, 0.0, 1.0);
+//}
+//
+//"""
+
+fileprivate let vsCode = """
+#version 100
+
+attribute vec3 attrPos;
+attribute vec2 attrUV;
+
+varying mediump vec2 uv;
+
+void main()
+{
+	gl_Position = vec4(attrPos, 1.0);
+	uv = attrUV;
+}
+
+"""
+
+fileprivate let fsCode = """
+#version 100
+
+varying mediump vec2 uv;
+
+void main()
+{
+	gl_FragColor = vec4(uv.x, 1.0, uv.y, 1.0);
+}
+
+"""
+
+class GLRectangle {
+	private let context: NSOpenGLContext
+	private var vertexBuffer = GLuint()
+	private var vertexArray = GLuint()
+	private var elementBuffer = GLuint()
+
+	private var shaderProgram = GLuint()
+	private var vertexShader = GLuint()
+	private var fragmentShader = GLuint()
+
+	func checkGLError() {
+		let error = glGetError()
+		assert(error == GLenum(GL_NO_ERROR))
+	}
+
+	func checkShaderErrors(shader: GLuint) {
+		var message = [CChar](repeating: CChar(0), count: 256)
+		var length = GLsizei(0)
+		glGetShaderInfoLog(shader, 256, &length, &message)
+		let s = String(utf8String: message)!
+		if s.count > 0 {
+			print("Shader compile log: \(s)")
+			assertionFailure()
+		}
+	}
+
+	func checkProgramErrors(program: GLuint) {
+		var message = [CChar](repeating: CChar(0), count: 256)
+		var length = GLsizei(0)
+		glGetProgramInfoLog(program, 256, &length, &message)
+		let s = String(utf8String: message)!
+		if s.count > 0 {
+			print("Program compile log: \(s)")
+			assertionFailure()
+		}
+	}
+
+	private func initShaders() {
+		let SL_VERSION = String(cString: glGetString(GLenum(GL_SHADING_LANGUAGE_VERSION))!)
+		NSLog("\(SL_VERSION)")
+
+		NSLog(vsCode)
+
+		vertexShader = glCreateShader(GLenum(GL_VERTEX_SHADER))
+		var vsCodeCStr = UnsafePointer<GLchar>(vsCode.cString(using: .utf8))
+		glShaderSource(vertexShader, 1, &vsCodeCStr, nil)
+		glCompileShader(vertexShader)
+
+		checkShaderErrors(shader: vertexShader)
+		checkGLError()
+
+		NSLog(fsCode)
+
+		fragmentShader = glCreateShader(GLenum(GL_FRAGMENT_SHADER))
+		var fsCodeCStr = UnsafePointer<GLchar>(fsCode.cString(using: .utf8))
+		glShaderSource(fragmentShader, 1, &fsCodeCStr, nil)
+		glCompileShader(fragmentShader)
+
+		checkShaderErrors(shader: fragmentShader)
+		checkGLError()
+
+		shaderProgram = glCreateProgram()
+
+		glAttachShader(shaderProgram, vertexShader)
+		glAttachShader(shaderProgram, fragmentShader)
+
+		glLinkProgram(shaderProgram);
+
+		checkProgramErrors(program: shaderProgram)
+		checkGLError()
+	}
+
+	init(context: NSOpenGLContext) {
+		self.context = context
+
+		initShaders()
+
+		let vertexAttribPosition = GLuint(glGetAttribLocation(shaderProgram, "attrPos"))
+		let vertexAttribUV = GLuint(glGetAttribLocation(shaderProgram, "attrUV"))
+		let texcoordOffset = MemoryLayout<float3>.size
+
+		glGenVertexArrays(1, &vertexArray)
+		glBindVertexArray(vertexArray)
+
+		checkGLError()
+
+		glGenBuffers(1, &vertexBuffer)
+		glBindBuffer(GLenum(GL_ARRAY_BUFFER), vertexBuffer)
+		glBufferData(GLenum(GL_ARRAY_BUFFER),
+			Vertices.count * MemoryLayout<Vertex>.stride,
+			Vertices,
+			GLenum(GL_STATIC_DRAW))
+
+		checkGLError()
+
+		glEnableVertexAttribArray(vertexAttribPosition)
+		glVertexAttribPointer(vertexAttribPosition,
+			3,
+			GLenum(GL_FLOAT),
+			GLboolean(UInt8(GL_FALSE)),
+			GLsizei(MemoryLayout<Vertex>.stride),
+			nil)
+
+		glEnableVertexAttribArray(vertexAttribUV)
+		glVertexAttribPointer(vertexAttribUV,
+			2,
+			GLenum(GL_FLOAT),
+			GLboolean(UInt8(GL_FALSE)),
+			GLsizei(MemoryLayout<Vertex>.stride),
+			UnsafeRawPointer(bitPattern: texcoordOffset))
+
+		checkGLError()
+
+		glGenBuffers(1, &elementBuffer)
+		glBindBuffer(GLenum(GL_ELEMENT_ARRAY_BUFFER), elementBuffer)
+		glBufferData(GLenum(GL_ELEMENT_ARRAY_BUFFER),
+			Indices.count * MemoryLayout<UInt16>.stride,
+			Indices,
+			GLenum(GL_STATIC_DRAW))
+
+		checkGLError()
+
+		glBindVertexArray(0)
+		glBindBuffer(GLenum(GL_ARRAY_BUFFER), 0)
+		glBindBuffer(GLenum(GL_ELEMENT_ARRAY_BUFFER), 0)
+
+		checkGLError()
+	}
+
+	func draw() {
+//		glFrontFace(GLenum(GL_CW)
+//		glDisable(GLenum(GL_CULL_FACE))
+
+		glBindVertexArray(vertexArray)
+
+		checkGLError()
+
+		glUseProgram(shaderProgram)
+
+		checkGLError()
+
+		glDrawElements(GLenum(GL_TRIANGLES),
+					   GLsizei(Indices.count),
+					   GLenum(GL_UNSIGNED_SHORT),
+					   nil)
+
+		checkGLError()
+	}
+
+	deinit {
+		context.makeCurrentContext()
+		glDeleteBuffers(1, &vertexBuffer)
+		glDeleteBuffers(1, &vertexArray)
+		glDeleteBuffers(1, &elementBuffer)
 	}
 }
