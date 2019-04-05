@@ -17,6 +17,8 @@ class MetalViewController: NSViewController {
 	override func viewDidLoad() {
 		super.viewDidLoad()
 
+		title = "Metal"
+
 		metalView.isPaused = true
 		metalView.enableSetNeedsDisplay = true
 

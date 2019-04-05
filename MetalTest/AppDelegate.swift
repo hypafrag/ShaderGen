@@ -5,7 +5,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 	func applicationDidFinishLaunching(_ aNotification: Notification) {
 		do {
-			let glsl = TestShader(generator: SGGLSLShaderGen())
+			let glsl = SunShader(generator: SGGLSLShaderGen())
 			let glslCode = try glsl.generate() as! SGGLSLShaderCode
 			do {
 				try glslCode.vsCode.write(to: URL(fileURLWithPath: "/Users/hypafrag/Desktop/shader.vert"), atomically: true, encoding: .utf8)
@@ -14,7 +14,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 				NSLog("\(error)")
 			}
 
-			let metal = TestShader(generator: SGMetalShaderGen())
+			let metal = SunShader(generator: SGMetalShaderGen())
 			let metalCode = try metal.generate() as! SGMetalShaderCode
 			do {
 				try metalCode.code.write(to: URL(fileURLWithPath: "/Users/hypafrag/Desktop/shader.metal"), atomically: true, encoding: .utf8)

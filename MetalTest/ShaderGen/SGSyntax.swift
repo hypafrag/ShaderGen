@@ -1,52 +1,55 @@
 import Foundation
 
 protocol SGExpressionTokenProtocol: SGTokenProtocol {
-	func add(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func subtract(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func negative() -> SGExpressionTokenProtocol
-	func multiply(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func divide(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func assign(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
 }
 
-func +(lhs: SGExpressionTokenProtocol, rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+protocol SGAriphmeticExpressionTokenProtocol: SGExpressionTokenProtocol {
+	func add(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func subtract(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func negative() -> SGAriphmeticExpressionTokenProtocol
+	func multiply(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func divide(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func assign(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+}
+
+func +(lhs: SGAriphmeticExpressionTokenProtocol, rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 	return lhs.add(rhs: rhs)
 }
 
-func -(lhs: SGExpressionTokenProtocol, rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+func -(lhs: SGAriphmeticExpressionTokenProtocol, rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 	return lhs.subtract(rhs: rhs)
 }
 
-prefix func -(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+prefix func -(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 	return rhs.negative()
 }
 
-func *(lhs: SGExpressionTokenProtocol, rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+func *(lhs: SGAriphmeticExpressionTokenProtocol, rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 	return lhs.multiply(rhs: rhs)
 }
 
-func /(lhs: SGExpressionTokenProtocol, rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+func /(lhs: SGAriphmeticExpressionTokenProtocol, rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 	return lhs.divide(rhs: rhs)
 }
 
 infix operator <-: AssignmentPrecedence
-func <-(lhs: SGExpressionTokenProtocol, rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+func <-(lhs: SGAriphmeticExpressionTokenProtocol, rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 	return lhs.assign(rhs: rhs)
 }
 
-protocol SGVector2ExpressionTokenProtocol: SGExpressionTokenProtocol {
-	var x: SGExpressionTokenProtocol { get }
-	var y: SGExpressionTokenProtocol { get }
+protocol SGVector2ExpressionTokenProtocol: SGAriphmeticExpressionTokenProtocol {
+	var x: SGAriphmeticExpressionTokenProtocol { get }
+	var y: SGAriphmeticExpressionTokenProtocol { get }
 	var xy: SGVector2ExpressionTokenProtocol { get }
 	var yx: SGVector2ExpressionTokenProtocol { get }
 }
 
 protocol SGVector3ExpressionTokenProtocol: SGVector2ExpressionTokenProtocol {
-	var z: SGExpressionTokenProtocol { get }
+	var z: SGAriphmeticExpressionTokenProtocol { get }
 }
 
 protocol SGVector4ExpressionTokenProtocol: SGVector3ExpressionTokenProtocol {
-	var w: SGExpressionTokenProtocol { get }
+	var w: SGAriphmeticExpressionTokenProtocol { get }
 }
 
 protocol SGVectorExpressionTokenProtocol: SGVector4ExpressionTokenProtocol {
@@ -78,7 +81,7 @@ protocol SGReturnExpressionTokenProtocol: SGTokenProtocol {
 }
 
 protocol SGFunctionProtocol {
-	func call(_ args: SGExpressionTokenProtocol...) -> SGExpressionTokenProtocol
+	func call(_ args: SGExpressionTokenProtocol...) -> SGAriphmeticExpressionTokenProtocol
 }
 
 class SGFunctionToken {

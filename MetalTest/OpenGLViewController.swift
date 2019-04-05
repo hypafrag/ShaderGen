@@ -51,7 +51,7 @@ class OpenGLView: NSOpenGLView {
 	}
 
 	override func draw(_ rect: CGRect) {
-		glClearColor(0, 0, 1, 0)
+		glClearColor(0, 0, 0, 0)
 		glClear(GLbitfield(GL_COLOR_BUFFER_BIT))
 
 		self.rect.draw()
@@ -66,5 +66,6 @@ class OpenGLViewController: NSViewController {
 
 	override func viewDidLoad() {
 		super.viewDidLoad()
+		title = "OpenGL"
 	}
 }

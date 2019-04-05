@@ -27,8 +27,15 @@ enum SGVaryingSemantics: Int {
 
 typealias SGSymbol = String
 
+extension SGSymbol: SGExpressionTokenProtocol {
+
+}
+
 typealias SGVariableDeclaration = (SGPrecision, SGType, Any?)
 typealias SGVariablesDeclaration = [SGSymbol: SGVariableDeclaration]
+
+typealias SGSamplerDeclaration = ()
+typealias SGSamplersDeclaration = [SGSymbol: SGSamplerDeclaration]
 
 typealias SGVaryingDeclaration = (SGPrecision, SGType, SGVaryingSemantics?)
 typealias SGVaryingsDeclaration = [SGSymbol: SGVaryingDeclaration]

@@ -1,7 +1,7 @@
 import Foundation
 
 extension SGCExpressionTokenProtocol {
-	func add(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func add(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		let l = type(of: self) == SGCComplexExpressionToken.self
 			? "(\(self))"
 			: "\(self)"
@@ -13,7 +13,7 @@ extension SGCExpressionTokenProtocol {
 		return SGCComplexExpressionToken("\(l) + \(r)")
 	}
 
-	func subtract(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func subtract(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		let l = type(of: self) == SGCComplexExpressionToken.self
 			? "(\(self))"
 			: "\(self)"
@@ -25,14 +25,14 @@ extension SGCExpressionTokenProtocol {
 		return SGCComplexExpressionToken("\(l) - \(r)")
 	}
 
-	func negative() -> SGExpressionTokenProtocol {
+	func negative() -> SGAriphmeticExpressionTokenProtocol {
 		if type(of: self) == SGCComplexExpressionToken.self {
 			return SGCComplexExpressionToken("-(\(self))")
 		}
 		return SGCComplexExpressionToken("-\(self)")
 	}
 
-	func multiply(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func multiply(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		let l = type(of: self) == SGCComplexExpressionToken.self
 			? "(\(self))"
 			: "\(self)"
@@ -44,7 +44,7 @@ extension SGCExpressionTokenProtocol {
 		return SGCComplexExpressionToken("\(l) * \(r)")
 	}
 
-	func divide(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func divide(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		let l = type(of: self) == SGCComplexExpressionToken.self
 			? "(\(self))"
 			: "\(self)"
@@ -56,7 +56,7 @@ extension SGCExpressionTokenProtocol {
 		return SGCComplexExpressionToken("\(l) / \(r)")
 	}
 
-	func assign(rhs: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func assign(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		if type(of: self) == SGCComplexExpressionToken.self {
 			fatalError("Invalid usage of assign operator")
 		}

@@ -42,6 +42,22 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 		return "\(SGGLSLShaderGen.precision(p)) \(SGGLSLShaderGen.type(t)) \(variable)"
 	}
 
+	internal func define(attributes: SGVaryingsDeclaration) -> String {
+		var result = ""
+		for (symbol, decl) in attributes {
+			result.append("attribute \(define(variable: symbol, with: (decl.0, decl.1, nil)));\n")
+		}
+		return result
+	}
+
+	internal func define(samplers: SGSamplersDeclaration) -> String {
+		var result = ""
+		for (symbol, _) in samplers {
+			result.append("uniform sampler2D \(symbol);\n")
+		}
+		return result
+	}
+
 	internal func define(varying: SGVaryingsDeclaration) -> String {
 		var result = ""
 		for (symbol, decl) in varying {
@@ -84,16 +100,26 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 		return result
 	}
 
-	func generate(shader: SGShader, uniforms: SGVariablesDeclaration, upstream: SGVaryingsDeclaration, main: SGScopeProtocol) throws -> String {
-		var code = ""
+	func generate(shader: SGShader, uniforms: SGVariablesDeclaration, attributes: SGVaryingsDeclaration?, samplers: SGSamplersDeclaration?, varyings: SGVaryingsDeclaration, main: SGScopeProtocol) throws -> String {
+		var code = "#version 100\n"
 
 		if !uniforms.isEmpty {
 			code.append(contentsOf: define(uniforms: uniforms))
 			code.append("\n")
 		}
 
-		if !upstream.isEmpty {
-			code.append(contentsOf: define(varying: upstream))
+		if let attributes = attributes, !attributes.isEmpty {
+			code.append(contentsOf: define(attributes: attributes))
+			code.append("\n")
+		}
+
+		if !varyings.isEmpty {
+			code.append(contentsOf: define(varying: varyings))
+			code.append("\n")
+		}
+
+		if let samplers = samplers, !samplers.isEmpty {
+			code.append(contentsOf: define(samplers: samplers))
 			code.append("\n")
 		}
 
@@ -125,13 +151,17 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 			vsCode: try generate(
 				shader: shader,
 				uniforms: shader.vertexUniforms(),
-				upstream: shader.vertexIn(),
+				attributes: shader.vertexIn(),
+				samplers: nil,
+				varyings: shader.fragmentIn(),
 				main: shader.vertexFunction()
 			),
 			fsCode: try generate(
 				shader: shader,
 				uniforms: shader.fragmentUniforms(),
-				upstream: shader.fragmentIn(),
+				attributes: nil,
+				samplers: shader.fragmentSamplers(),
+				varyings: shader.fragmentIn(),
 				main: shader.fragmentFunction()
 			)
 		)

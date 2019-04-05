@@ -1,19 +1,19 @@
 import Foundation
 
 extension SGCVectorExpressionToken {
-	var x: SGExpressionTokenProtocol {
+	var x: SGAriphmeticExpressionTokenProtocol {
 		return SGCExpressionToken("\(self).x")
 	}
 
-	var y: SGExpressionTokenProtocol {
+	var y: SGAriphmeticExpressionTokenProtocol {
 		return SGCExpressionToken("\(self).y")
 	}
 
-	var z: SGExpressionTokenProtocol {
+	var z: SGAriphmeticExpressionTokenProtocol {
 		return SGCExpressionToken("\(self).z")
 	}
 
-	var w: SGExpressionTokenProtocol {
+	var w: SGAriphmeticExpressionTokenProtocol {
 		return SGCExpressionToken("\(self).w")
 	}
 

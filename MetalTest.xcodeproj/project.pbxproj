@@ -7,7 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		7A36EB0F22480F8500C67507 /* TestShader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A36EB0E22480F8500C67507 /* TestShader.swift */; };
+		7A227B422257C5EE00D9F311 /* TestShader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A227B412257C5EE00D9F311 /* TestShader.swift */; };
+		7A36EB0F22480F8500C67507 /* SunShader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A36EB0E22480F8500C67507 /* SunShader.swift */; };
 		7A36EB1222496EDF00C67507 /* SGCSyntax+Vectors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A36EB1122496EDF00C67507 /* SGCSyntax+Vectors.swift */; };
 		7A36EB1422496F5300C67507 /* SGCSyntax+Operators.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A36EB1322496F5300C67507 /* SGCSyntax+Operators.swift */; };
 		7A36EB1622497FC800C67507 /* SGShaderCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A36EB1522497FC800C67507 /* SGShaderCode.swift */; };
@@ -45,7 +46,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		7A36EB0E22480F8500C67507 /* TestShader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestShader.swift; sourceTree = "<group>"; };
+		7A227B412257C5EE00D9F311 /* TestShader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestShader.swift; sourceTree = "<group>"; };
+		7A36EB0E22480F8500C67507 /* SunShader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunShader.swift; sourceTree = "<group>"; };
 		7A36EB1122496EDF00C67507 /* SGCSyntax+Vectors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SGCSyntax+Vectors.swift"; sourceTree = "<group>"; };
 		7A36EB1322496F5300C67507 /* SGCSyntax+Operators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SGCSyntax+Operators.swift"; sourceTree = "<group>"; };
 		7A36EB1522497FC800C67507 /* SGShaderCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SGShaderCode.swift; sourceTree = "<group>"; };
@@ -176,7 +178,8 @@
 				7AEDFF5D223433F4006C047C /* Rectangle.swift */,
 				7AEDFF5F22343587006C047C /* RenderModel.swift */,
 				7ACD4FEA223EFDFC00DF06A3 /* SkyShader.swift */,
-				7A36EB0E22480F8500C67507 /* TestShader.swift */,
+				7A36EB0E22480F8500C67507 /* SunShader.swift */,
+				7A227B412257C5EE00D9F311 /* TestShader.swift */,
 			);
 			path = MetalTest;
 			sourceTree = "<group>";
@@ -276,10 +279,11 @@
 			files = (
 				7ACD4FE5223EFB5500DF06A3 /* SGGLSLShaderGen+Intrinsics.swift in Sources */,
 				7A36EB182249805300C67507 /* SGGLSLShaderCode.swift in Sources */,
+				7A227B422257C5EE00D9F311 /* TestShader.swift in Sources */,
 				7AEDFF5E223433F4006C047C /* Rectangle.swift in Sources */,
 				7A36EB1422496F5300C67507 /* SGCSyntax+Operators.swift in Sources */,
 				7A36EB1222496EDF00C67507 /* SGCSyntax+Vectors.swift in Sources */,
-				7A36EB0F22480F8500C67507 /* TestShader.swift in Sources */,
+				7A36EB0F22480F8500C67507 /* SunShader.swift in Sources */,
 				7ACD4FDF223ED05600DF06A3 /* SGGLSLShaderGen.swift in Sources */,
 				7ACD4FE9223EFCD700DF06A3 /* SGShaderSyntaxProtocol.swift in Sources */,
 				7ACD4FE1223EDFA800DF06A3 /* SGSyntax.swift in Sources */,

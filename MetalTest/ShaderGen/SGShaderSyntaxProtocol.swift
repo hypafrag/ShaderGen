@@ -1,27 +1,29 @@
 import Foundation
 
 protocol SGShaderSyntaxProtocol {
-	func V(_ name: SGSymbol) -> SGExpressionTokenProtocol
+	func V(_ name: SGSymbol) -> SGAriphmeticExpressionTokenProtocol
 	func VV(_ name: SGSymbol) -> SGVectorExpressionTokenProtocol
-	func E(_ expr: String) -> SGExpressionTokenProtocol
+	func E(_ expr: String) -> SGAriphmeticExpressionTokenProtocol
 	func VAR(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol, _ value: Any) -> SGDeclaraionToken
 	func VAR(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol) -> SGDeclaraionToken
 	func F(_ name: SGSymbol) -> SGFunctionToken
 	func FUNC(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol, _ args: [(SGPrecision, SGType, SGSymbol)]) -> SGFunctionDeclarationTokenProtocol
 
-	func C(_ float: Float) -> SGExpressionTokenProtocol
-	func C(_ int: Int) -> SGExpressionTokenProtocol
-	func C(_ str: String) -> SGExpressionTokenProtocol
+	func SAM(_ name: SGSymbol) -> SGExpressionTokenProtocol
 
-	func CV2(_ p: SGPrecision, _ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func CV3(_ p: SGPrecision, _ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func CV4(_ p: SGPrecision, xyz: SGExpressionTokenProtocol, w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func CV4(_ p: SGPrecision, _ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol, _ w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
+	func C(_ float: Float) -> SGAriphmeticExpressionTokenProtocol
+	func C(_ int: Int) -> SGAriphmeticExpressionTokenProtocol
+	func C(_ str: String) -> SGAriphmeticExpressionTokenProtocol
 
-	func P(_ expr: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
+	func CV2(_ p: SGPrecision, _ x: SGAriphmeticExpressionTokenProtocol, _ y: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func CV3(_ p: SGPrecision, _ x: SGAriphmeticExpressionTokenProtocol, _ y: SGAriphmeticExpressionTokenProtocol, _ z: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func CV4(_ p: SGPrecision, xyz: SGAriphmeticExpressionTokenProtocol, w: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func CV4(_ p: SGPrecision, _ x: SGAriphmeticExpressionTokenProtocol, _ y: SGAriphmeticExpressionTokenProtocol, _ z: SGAriphmeticExpressionTokenProtocol, _ w: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+
+	func P(_ expr: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
 	func L(_ lines: [SGTokenProtocol]) -> SGLinesProtocol
 	func S(_ lines: [SGTokenProtocol]) -> SGScopeProtocol
-	func RETURN(_ expr: SGExpressionTokenProtocol) -> SGReturnExpressionTokenProtocol
+	func RETURN(_ expr: SGAriphmeticExpressionTokenProtocol) -> SGReturnExpressionTokenProtocol
 
 	var SGPosition: SGVectorExpressionTokenProtocol { get }
 	var SGFragPosition: SGVectorExpressionTokenProtocol { get }

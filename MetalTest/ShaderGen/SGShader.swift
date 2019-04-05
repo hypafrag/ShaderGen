@@ -35,6 +35,10 @@ class SGShader {
 		return [:]
 	}
 
+	func fragmentSamplers() -> SGSamplersDeclaration {
+		return [:]
+	}
+
 	func fragmentFunction() -> SGScopeProtocol {
 		return SGCScope([])
 	}

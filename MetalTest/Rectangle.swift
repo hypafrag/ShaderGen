@@ -26,6 +26,11 @@ private let Indices: [UInt16] = [
 	2, 3, 0
 ]
 
+private let TextureBitmap: [UInt8] = [
+	0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF,
+	0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
+]
+
 class Rectangle: RenderModel {
 
 	private let vertexBuffer: MTLBuffer!
@@ -39,14 +44,9 @@ class Rectangle: RenderModel {
 //		let textureURL = Bundle.main.urlForImageResource("coon.png")!
 //		texture = try textureLoader.newTexture(URL: textureURL, options: nil)
 
-		let bitmap: [UInt32] = [
-			0xFFFFFFFF, 0xFF000000,
-			0xFF000000, 0xFFFFFFFF
-		]
-
 		let td = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 2, height: 2, mipmapped: false)
 		texture = device.makeTexture(descriptor: td)
-		texture.replace(region: MTLRegionMake2D(0, 0, 2, 2), mipmapLevel: 0, withBytes: bitmap, bytesPerRow: MemoryLayout<UInt32>.stride * 2)
+		texture.replace(region: MTLRegionMake2D(0, 0, 2, 2), mipmapLevel: 0, withBytes: TextureBitmap, bytesPerRow: MemoryLayout<UInt8>.stride * 4 * 2)
 
 		vertexBuffer = device.makeBuffer(bytes: Vertices, length: Vertices.count * MemoryLayout<Vertex>.stride, options: [])
 		indexBuffer = device.makeBuffer(bytes: Indices, length: Indices.count * MemoryLayout<UInt16>.stride, options: [])
@@ -87,63 +87,13 @@ class Rectangle: RenderModel {
 	}
 }
 
-//fileprivate let vsCode = """
-//#version 330
-//
-//in vec3 pos;
-//
-//void main()
-//{
-//gl_Position = vec4(pos, 1.0);
-//}
-//
-//"""
-//
-//fileprivate let fsCode = """
-//#version 330
-//
-//out vec4 fragColor;
-//
-//void main()
-//{
-//fragColor = vec4(0.0, 1.0, 0.0, 1.0);
-//}
-//
-//"""
-
-fileprivate let vsCode = """
-#version 100
-
-attribute vec3 attrPos;
-attribute vec2 attrUV;
-
-varying mediump vec2 uv;
-
-void main()
-{
-	gl_Position = vec4(attrPos, 1.0);
-	uv = attrUV;
-}
-
-"""
-
-fileprivate let fsCode = """
-#version 100
-
-varying mediump vec2 uv;
-
-void main()
-{
-	gl_FragColor = vec4(uv.x, 1.0, uv.y, 1.0);
-}
-
-"""
-
 class GLRectangle {
 	private let context: NSOpenGLContext
 	private var vertexBuffer = GLuint()
 	private var vertexArray = GLuint()
 	private var elementBuffer = GLuint()
+
+	private var texture = GLuint()
 
 	private var shaderProgram = GLuint()
 	private var vertexShader = GLuint()
@@ -180,6 +130,11 @@ class GLRectangle {
 		let SL_VERSION = String(cString: glGetString(GLenum(GL_SHADING_LANGUAGE_VERSION))!)
 		NSLog("\(SL_VERSION)")
 
+		let glsl = TestShader(generator: SGGLSLShaderGen())
+		let glslCode = try! glsl.generate() as! SGGLSLShaderCode
+		let vsCode = glslCode.vsCode
+		let fsCode = glslCode.fsCode
+
 		NSLog(vsCode)
 
 		vertexShader = glCreateShader(GLenum(GL_VERTEX_SHADER))
@@ -208,6 +163,26 @@ class GLRectangle {
 		glLinkProgram(shaderProgram);
 
 		checkProgramErrors(program: shaderProgram)
+		checkGLError()
+	}
+
+	func initTextures() {
+		glGenTextures(1, &texture)
+		glActiveTexture(GLenum(GL_TEXTURE0))
+		glBindTexture(GLenum(GL_TEXTURE_2D), texture)
+
+		checkGLError()
+
+		glTexParameterf(GLenum(GL_TEXTURE_2D), GLenum(GL_TEXTURE_MIN_FILTER), GLfloat(GL_NEAREST))
+		glTexParameterf(GLenum(GL_TEXTURE_2D), GLenum(GL_TEXTURE_MAG_FILTER), GLfloat(GL_NEAREST))
+
+		glTexParameterf(GLenum(GL_TEXTURE_2D), GLenum(GL_TEXTURE_WRAP_S), GLfloat(GL_REPEAT))
+		glTexParameterf(GLenum(GL_TEXTURE_2D), GLenum(GL_TEXTURE_WRAP_T), GLfloat(GL_REPEAT))
+
+		checkGLError()
+
+		glTexImage2D(GLenum(GL_TEXTURE_2D), 0, GL_RGBA, 2, 2, 0, GLenum(GL_BGRA), GLenum(GL_UNSIGNED_BYTE), TextureBitmap)
+
 		checkGLError()
 	}
 
@@ -266,6 +241,8 @@ class GLRectangle {
 		glBindBuffer(GLenum(GL_ELEMENT_ARRAY_BUFFER), 0)
 
 		checkGLError()
+
+		initTextures()
 	}
 
 	func draw() {
@@ -277,6 +254,13 @@ class GLRectangle {
 		checkGLError()
 
 		glUseProgram(shaderProgram)
+
+		checkGLError()
+
+		glActiveTexture(GLenum(GL_TEXTURE0))
+		glBindTexture(GLenum(GL_TEXTURE_2D), texture)
+		let textureLocation = glGetUniformLocation(shaderProgram, "textureSampler")
+		glUniform1i(textureLocation, 0)
 
 		checkGLError()
 

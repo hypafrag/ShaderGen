@@ -1,6 +1,6 @@
 import Foundation
 
-protocol SGCExpressionTokenProtocol: SGExpressionTokenProtocol {
+protocol SGCExpressionTokenProtocol: SGAriphmeticExpressionTokenProtocol {
 
 }
 
@@ -77,21 +77,21 @@ class SGCLines: SGLinesProtocol {
 }
 
 class SGCSingleArgFunction: SGSingleArgFunction, SGFunctionProtocol {
-	func call(_ args: SGExpressionTokenProtocol...) -> SGExpressionTokenProtocol {
+	func call(_ args: SGExpressionTokenProtocol...) -> SGAriphmeticExpressionTokenProtocol {
 		assert(args.count == 1)
 		return SGCExpressionToken("\(name)(\(args[0]))")
 	}
 }
 
 class SGCDoubleArgFunction: SGDoubleArgFunction, SGFunctionProtocol {
-	func call(_ args: SGExpressionTokenProtocol...) -> SGExpressionTokenProtocol {
+	func call(_ args: SGExpressionTokenProtocol...) -> SGAriphmeticExpressionTokenProtocol {
 		assert(args.count == 2)
 		return SGCExpressionToken("\(name)(\(args[0]), \(args[1]))")
 	}
 }
 
 class SGCTripleArgFunction: SGTripleArgFunction, SGFunctionProtocol {
-	func call(_ args: SGExpressionTokenProtocol...) -> SGExpressionTokenProtocol {
+	func call(_ args: SGExpressionTokenProtocol...) -> SGAriphmeticExpressionTokenProtocol {
 		assert(args.count == 3)
 		return SGCExpressionToken("\(name)(\(args[0]), \(args[1]), \(args[2]))")
 	}

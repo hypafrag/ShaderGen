@@ -1,43 +1,47 @@
 import Foundation
 
 extension SGShader: SGShaderIntrinsicsProtocol {
-	func length(_ v: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func length(_ v: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.length(v)
 	}
 
-	func abs(_ x: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func abs(_ x: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.abs(x)
 	}
 
-	func cos(_ x: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func cos(_ x: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.cos(x)
 	}
 
-	func sin(_ x: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func sin(_ x: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.sin(x)
 	}
 
-	func acos(_ x: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func acos(_ x: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.acos(x)
 	}
 
-	func asin(_ x: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func asin(_ x: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.asin(x)
 	}
 
-	func pow(_ x: SGExpressionTokenProtocol, _ pow: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func pow(_ x: SGAriphmeticExpressionTokenProtocol, _ pow: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.pow(x, pow)
 	}
 
-	func min(_ arg1: SGExpressionTokenProtocol, _ arg2: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func min(_ arg1: SGAriphmeticExpressionTokenProtocol, _ arg2: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.min(arg1, arg2)
 	}
 
-	func max(_ arg1: SGExpressionTokenProtocol, _ arg2: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func max(_ arg1: SGAriphmeticExpressionTokenProtocol, _ arg2: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.max(arg1, arg2)
 	}
 
-	func clamp(_ x: SGExpressionTokenProtocol, _ l: SGExpressionTokenProtocol, _ h: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func clamp(_ x: SGAriphmeticExpressionTokenProtocol, _ l: SGAriphmeticExpressionTokenProtocol, _ h: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.clamp(x, l, h)
+	}
+
+	func sample2D(_ sampler: SGExpressionTokenProtocol, _ uv: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
+		return generator.sample2D(sampler, uv)
 	}
 }

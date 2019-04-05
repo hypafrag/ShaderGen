@@ -1,7 +1,7 @@
 import Foundation
 
 extension SGShader: SGShaderSyntaxProtocol {
-	func V(_ name: SGSymbol) -> SGExpressionTokenProtocol {
+	func V(_ name: SGSymbol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.V(name)
 	}
 
@@ -9,7 +9,7 @@ extension SGShader: SGShaderSyntaxProtocol {
 		return generator.VV(name)
 	}
 
-	func E(_ expr: String) -> SGExpressionTokenProtocol {
+	func E(_ expr: String) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.E(expr)
 	}
 
@@ -21,6 +21,10 @@ extension SGShader: SGShaderSyntaxProtocol {
 		return generator.VAR(p, t, name)
 	}
 
+	func SAM(_ name: SGSymbol) -> SGExpressionTokenProtocol {
+		return generator.SAM(name)
+	}
+
 	func F(_ name: SGSymbol) -> SGFunctionToken {
 		return generator.F(name)
 	}
@@ -29,36 +33,36 @@ extension SGShader: SGShaderSyntaxProtocol {
 		return generator.FUNC(p, t, name, args)
 	}
 
-	func C(_ float: Float) -> SGExpressionTokenProtocol {
+	func C(_ float: Float) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.C(float)
 	}
 
-	func C(_ int: Int) -> SGExpressionTokenProtocol {
+	func C(_ int: Int) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.C(int)
 	}
 
-	func C(_ str: String) -> SGExpressionTokenProtocol {
+	func C(_ str: String) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.C(str)
 	}
 
-	func CV2(_ p: SGPrecision, _ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func CV2(_ p: SGPrecision, _ x: SGAriphmeticExpressionTokenProtocol, _ y: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.CV2(p, x, y)
 	}
 
-	func CV3(_ p: SGPrecision, _ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func CV3(_ p: SGPrecision, _ x: SGAriphmeticExpressionTokenProtocol, _ y: SGAriphmeticExpressionTokenProtocol, _ z: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.CV3(p, x, y, z)
 	}
 
-	func CV4(_ p: SGPrecision, xyz: SGExpressionTokenProtocol, w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func CV4(_ p: SGPrecision, xyz: SGAriphmeticExpressionTokenProtocol, w: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.CV4(p, xyz:xyz, w:w)
 	}
 
-	func CV4(_ p: SGPrecision, _ x: SGExpressionTokenProtocol, _ y: SGExpressionTokenProtocol, _ z: SGExpressionTokenProtocol, _ w: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func CV4(_ p: SGPrecision, _ x: SGAriphmeticExpressionTokenProtocol, _ y: SGAriphmeticExpressionTokenProtocol, _ z: SGAriphmeticExpressionTokenProtocol, _ w: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.CV4(p, x, y, z, w)
 	}
 
 
-	func P(_ expr: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol {
+	func P(_ expr: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.P(expr)
 	}
 
@@ -70,7 +74,7 @@ extension SGShader: SGShaderSyntaxProtocol {
 		return generator.S(lines)
 	}
 
-	func RETURN(_ expr: SGExpressionTokenProtocol) -> SGReturnExpressionTokenProtocol {
+	func RETURN(_ expr: SGAriphmeticExpressionTokenProtocol) -> SGReturnExpressionTokenProtocol {
 		return generator.RETURN(expr)
 	}
 

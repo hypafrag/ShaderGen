@@ -1,17 +1,19 @@
 import Foundation
 
 protocol SGShaderIntrinsicsProtocol {
-	func length(_ v: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func abs(_ x: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
+	func length(_ v: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func abs(_ x: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
 
-	func cos(_ x: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func sin(_ x: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func acos(_ x: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func asin(_ x: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func pow(_ x: SGExpressionTokenProtocol, _ pow: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
+	func cos(_ x: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func sin(_ x: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func acos(_ x: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func asin(_ x: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func pow(_ x: SGAriphmeticExpressionTokenProtocol, _ pow: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
 
-	func min(_ arg1: SGExpressionTokenProtocol, _ arg2: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
-	func max(_ arg1: SGExpressionTokenProtocol, _ arg2: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
+	func min(_ arg1: SGAriphmeticExpressionTokenProtocol, _ arg2: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func max(_ arg1: SGAriphmeticExpressionTokenProtocol, _ arg2: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
 
-	func clamp(_ x: SGExpressionTokenProtocol, _ l: SGExpressionTokenProtocol, _ h: SGExpressionTokenProtocol) -> SGExpressionTokenProtocol
+	func clamp(_ x: SGAriphmeticExpressionTokenProtocol, _ l: SGAriphmeticExpressionTokenProtocol, _ h: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+
+	func sample2D(_ sampler: SGExpressionTokenProtocol, _ uv: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
 }
