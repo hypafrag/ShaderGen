@@ -38,11 +38,7 @@ class OpenGLView: NSOpenGLView {
 		self.openGLContext = NSOpenGLContext(format: pf, share: nil)
 		self.openGLContext?.makeCurrentContext()
 
-		do {
-			rect = try GLRectangle(context: openGLContext!)
-		} catch let error as NSError {
-			NSLog(error.localizedDescription)
-		}
+		rect = GLRectangle(context: openGLContext!)
 	}
 
 	override func reshape() {
