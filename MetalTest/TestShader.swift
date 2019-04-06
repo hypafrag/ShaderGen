@@ -55,22 +55,19 @@ import Foundation
 //"""
 
 class TestShader: SGShader {
-	lazy var attrPos = VV("attrPos")
-	lazy var attrUV = VV("attrUV")
-	lazy var uv = VV("uv")
-
-	lazy var textureSampler = SAM("textureSampler")
-
+	lazy var attrPos = VV("attrPos", .VertexAttribute)
+	lazy var attrUV = VV("attrUV", .VertexAttribute)
 	override func vertexIn() -> SGVaryingsDeclaration {
 		return [
-			"\(attrPos)": (.medium, .vec3, nil),
-			"\(attrUV)": (.medium, .vec2, nil),
+			"attrPos": (.medium, .vec3, nil),
+			"attrUV": (.medium, .vec2, nil),
 		]
 	}
 
+	lazy var uv = VV("uv", .FragmentAttribute)
 	override func fragmentIn() -> SGVaryingsDeclaration {
 		return [
-			"\(uv)": (.medium, .vec2, nil)
+			"uv": (.medium, .vec2, nil)
 		]
 	}
 
@@ -81,9 +78,10 @@ class TestShader: SGShader {
 		])
 	}
 
+	lazy var textureSampler = SAM("textureSampler")
 	override func fragmentSamplers() -> SGSamplersDeclaration {
 		return [
-			"\(textureSampler)": ()
+			"textureSampler": ()
 		]
 	}
 

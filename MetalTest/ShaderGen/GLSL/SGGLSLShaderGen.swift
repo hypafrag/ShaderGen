@@ -77,9 +77,9 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 	internal func define(value: Any, of type: SGType) throws -> String {
 		switch type {
 			case .int:
-				return C(value as! Int).description
+				return C(value as! Int).string(for: nil)
 			case .real:
-				return C(value as! Float).description
+				return C(value as! Float).string(for: nil)
 			case .vec2:
 				let vec2 = value as! SGVec2
 				return "vec2(\(vec2.0), \(vec2.1))"
@@ -134,14 +134,14 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 			let functions = L(funcs.map{ (decl, body) -> [SGTokenProtocol] in
 				return [decl, body]
 			}.reduce([], +))
-			code.append(functions.description)
+			code.append(functions.string(for: nil))
 		}
 
 		let mainDefinition = L([
 			SGGLSLVoidFunctionDeclarationToken("main", []),
 			main
 		])
-		code.append(mainDefinition.description)
+		code.append(mainDefinition.string(for: nil))
 
 		return code
 	}

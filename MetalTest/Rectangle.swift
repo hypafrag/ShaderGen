@@ -68,7 +68,13 @@ class Rectangle: RenderModel {
 		sd.rAddressMode = .repeat
 		samplerState = device.makeSamplerState(descriptor: sd)
 
-		let library = device.makeDefaultLibrary()!
+		let generator = SGMetalShaderGen()
+		let shader = TestShader(generator: generator)
+		let shaderCode = try! shader.generate() as! SGMetalShaderCode
+
+		let library = try! device.makeLibrary(source: shaderCode.code, options: nil)
+//		let library = device.makeDefaultLibrary()!
+
 		let pld = MTLRenderPipelineDescriptor()
 		pld.vertexFunction = library.makeFunction(name: "vs")
 		pld.fragmentFunction = library.makeFunction(name: "fs")

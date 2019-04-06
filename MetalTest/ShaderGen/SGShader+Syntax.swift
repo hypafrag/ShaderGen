@@ -1,12 +1,28 @@
 import Foundation
 
 extension SGShader: SGShaderSyntaxProtocol {
+	var shaderSymbols: [SGSymbol: SGShaderValueType] {
+		var result: [SGSymbol: SGShaderValueType] = [:]
+		for (symbol, _) in vertexIn() {
+			result[symbol] = .VertexAttribute
+		}
+		return result
+	}
+
 	func V(_ name: SGSymbol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.V(name)
 	}
 
+	func V(_ name: SGSymbol, _ type: SGShaderValueType) -> SGAriphmeticExpressionTokenProtocol {
+		return generator.V(name, type)
+	}
+
 	func VV(_ name: SGSymbol) -> SGVectorExpressionTokenProtocol {
 		return generator.VV(name)
+	}
+
+	func VV(_ name: SGSymbol, _ type: SGShaderValueType) -> SGVectorExpressionTokenProtocol {
+		return generator.VV(name, type)
 	}
 
 	func E(_ expr: String) -> SGAriphmeticExpressionTokenProtocol {
@@ -60,7 +76,6 @@ extension SGShader: SGShaderSyntaxProtocol {
 	func CV4(_ p: SGPrecision, _ x: SGAriphmeticExpressionTokenProtocol, _ y: SGAriphmeticExpressionTokenProtocol, _ z: SGAriphmeticExpressionTokenProtocol, _ w: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.CV4(p, x, y, z, w)
 	}
-
 
 	func P(_ expr: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.P(expr)

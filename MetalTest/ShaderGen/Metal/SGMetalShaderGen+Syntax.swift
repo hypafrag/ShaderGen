@@ -2,12 +2,55 @@ import Foundation
 import simd
 
 extension SGMetalShaderGen: SGShaderSyntaxProtocol {
+	var shaderSymbols: [SGSymbol: SGShaderValueType] {
+		return [:]
+	}
+
 	func V(_ name: SGSymbol) -> SGAriphmeticExpressionTokenProtocol {
 		return Expression(name)
 	}
 
+	func V(_ name: SGSymbol, _ type: SGShaderValueType) -> SGAriphmeticExpressionTokenProtocol {
+		switch type {
+		case .VertexAttribute:
+			return Expression("vertexIn.\(name)")
+		case .FragmentAttribute:
+			return Expression("fragmentIn.\(name)")
+		case .Sampler:
+			fallthrough
+		case .Variable:
+			return Expression(name)
+		}
+	}
+
 	func VV(_ name: SGSymbol) -> SGVectorExpressionTokenProtocol {
 		return VectorExpression(name)
+	}
+
+	func VV(_ name: SGSymbol, _ type: SGShaderValueType) -> SGVectorExpressionTokenProtocol {
+		switch type {
+		case .VertexAttribute:
+			return VectorExpression("vertexIn.\(name)")
+		case .FragmentAttribute:
+			return VectorExpression("fragmentIn.\(name)")
+		case .Sampler:
+			fallthrough
+		case .Variable:
+			return VectorExpression(name)
+		}
+	}
+
+	func VV(_ name: SGSymbol, _ type: SGShaderValueType) -> SGAriphmeticExpressionTokenProtocol {
+		switch type {
+		case .VertexAttribute:
+			return Expression("vertexIn.\(name)")
+		case .FragmentAttribute:
+			return Expression("fragmentIn.\(name)")
+		case .Sampler:
+			fallthrough
+		case .Variable:
+			return Expression(name)
+		}
 	}
 
 	func E(_ expr: String) -> SGAriphmeticExpressionTokenProtocol {
@@ -79,11 +122,11 @@ extension SGMetalShaderGen: SGShaderSyntaxProtocol {
 	}
 
 	var SGPosition: SGVectorExpressionTokenProtocol {
-		return VectorExpression("vertexOut.position")
+		return VectorExpression("fragmentIn.position")
 	}
 
 	var SGFragPosition: SGVectorExpressionTokenProtocol {
-		return VectorExpression("fragIn.vertexOut.position")
+		return VectorExpression("fragmentIn.position")
 	}
 
 	var SGFragColor: SGVectorExpressionTokenProtocol {

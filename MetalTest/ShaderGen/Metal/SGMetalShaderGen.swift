@@ -48,61 +48,10 @@ class SGMetalShaderGen: SGShaderGeneratorProtocol {
 		}
 	}
 
-//	func createMTL(vsVarying: SGVariablesDeclaration) -> String {
-//		var result = "\tstruct VertexVSIn {\n"
-//		for (symbol, (precision, type, _)) in vsVarying {
-//			result.append("\t\t\(metalType(type, with: precision)) \(symbol);\n")
-//		}
-//		result.append("\t};\n")
-//		return result
-//	}
-
 	internal func define(variable: SGSymbol, with decl: SGVariableDeclaration) -> String {
 		let (p, t, _) = decl
 		return "\(metalType(t, with: p)) \(variable)"
 	}
-
-//	internal func define(varying: SGVariablesDeclaration) -> String {
-//		var result = ""
-//		for (symbol, decl) in varying {
-//			result.append("varying \(define(variable: symbol, with: decl));\n")
-//		}
-//		return result
-//	}
-
-//	internal func define(uniforms: SGVariablesDeclaration) -> String {
-//		var result = ""
-//		for (symbol, decl) in uniforms {
-//			result.append("uniform \(define(variable: symbol, with: decl));\n")
-//		}
-//		return result
-//	}
-
-//	internal func define(value: Any, of type: SGType) throws -> String {
-//		switch type {
-//		case .int:
-//			return C(value as! Int).description
-//		case .real:
-//			return C(value as! Float).description
-//		case .vec2:
-//			let vec2 = value as! SGVec2
-//			return "vec2(\(vec2.0), \(vec2.1))"
-//		case .vec3:
-//			let vec3 = value as! SGVec3
-//			return "vec3(\(vec3.0), \(vec3.1), \(vec3.2))"
-//		case .vec4:
-//			let vec4 = value as! SGVec4
-//			return "vec4(\(vec4.0), \(vec4.1), \(vec4.2), \(vec4.3))"
-//		}
-//	}
-
-//	internal func define(consts: SGConstsDefinition) throws -> String {
-//		var result = ""
-//		for (symbol, (p, t, v)) in consts {
-//			result.append("const \(SGGLSLShaderGen.precision(p)) \(SGGLSLShaderGen.type(t)) \(symbol) = \(try define(value: v, of: t));\n")
-//		}
-//		return result
-//	}
 
 	func generate(shader: SGShader) throws -> SGShaderCode {
 		var code: String = ""
@@ -114,7 +63,7 @@ class SGMetalShaderGen: SGShaderGeneratorProtocol {
 		if !vsUniforms.isEmpty {
 			code.append("\nstruct VertexUniforms {\n")
 			for (symbol, decl) in vsUniforms {
-				code.append("\(define(variable: symbol, with: decl));\n")
+				code.append("\t\(define(variable: symbol, with: decl));\n")
 			}
 			code.append("};\n")
 		}
@@ -123,7 +72,7 @@ class SGMetalShaderGen: SGShaderGeneratorProtocol {
 		if !fsUniforms.isEmpty {
 			code.append("\nstruct FragmentUniforms {\n")
 			for (symbol, decl) in fsUniforms {
-				code.append("\(define(variable: symbol, with: decl));\n")
+				code.append("\t\(define(variable: symbol, with: decl));\n")
 			}
 			code.append("};\n")
 		}
@@ -134,19 +83,20 @@ class SGMetalShaderGen: SGShaderGeneratorProtocol {
 			var i = 0;
 			for (symbol, decl) in vsIn {
 				let (p, t, _) = decl
-				code.append("\(define(variable: symbol, with: (p, t, nil))) [[attribute(\(i))]];\n")
+				code.append("\t\(define(variable: symbol, with: (p, t, nil))) [[attribute(\(i))]];\n")
 				i += 1
 			}
 			code.append("};\n")
 		}
 
-		let fsIn = shader.fragmentIn()
+		var fsIn = shader.fragmentIn()
+		fsIn["position"] = (.medium, .vec4, .position)
 		if !fsIn.isEmpty {
 			code.append("\nstruct FragmentIn {\n")
-			var i = 0;
+			var i = 0
 			for (symbol, decl) in fsIn {
 				let (p, t, s) = decl
-				code.append("\(define(variable: symbol, with: (p, t, nil)))")
+				code.append("\t\(define(variable: symbol, with: (p, t, nil)))")
 				if let s = s {
 					code.append("[[\(metalSemanics(s))]]")
 				}
@@ -156,21 +106,33 @@ class SGMetalShaderGen: SGShaderGeneratorProtocol {
 			code.append("};\n")
 		}
 
-		code.append("\nvertex VertexVSOut vs(const VertexVSIn vertexIn [[stage_in]],\n")
-		code.append("\tconstant VertexUniforms &uniforms [[buffer(1)]]) {\n")
-		code.append("VertexVSOut vertexOut;\n")
+		code.append("\nvertex FragmentIn vs(const VertexIn vertexIn [[stage_in]]")
+		if !vsUniforms.isEmpty {
+			code.append("\n\t, constant VertexUniforms &uniforms [[buffer(1)]]")
+		}
+		code.append(") {\n")
+		code.append("FragmentIn fragmentIn;\n")
 
-		code.append(shader.vertexFunction().description)
+		code.append(shader.vertexFunction().string(for: SGMetalVertexScope()))
 
-		code.append("\nreturn vertexOut;\n")
+		code.append("\nreturn fragmentIn;\n")
 		code.append("}\n")
 
+		code.append("\nfragment float4 fs(const FragmentIn fragmentIn [[stage_in]]")
+		var i = 0
+		for (symbol, _) in shader.fragmentSamplers() {
+			code.append("\n\t, sampler \(symbol) [[sampler(\(i))]]")
+			code.append("\n\t, texture2d<float> \(symbol)Tex [[texture(\(i))]]")
+			i += 1
+		}
+		if !fsUniforms.isEmpty {
+			code.append("\n\t, constant FragmentUniforms &uniforms [[buffer(1)]]")
+		}
+		code.append(") {\n")
 
-		code.append("\nfragment half4 fs(const VertexVSOut fragIn [[stage_in]],\n")
-		code.append("\tconstant FragmentUniforms &uniforms [[buffer(1)]]) {\n")
-		code.append("half4 fragColor;\n")
+		code.append("float4 fragColor;\n")
 
-		code.append(shader.fragmentFunction().description)
+		code.append(shader.fragmentFunction().string(for: SGMetalFragmentScope()))
 
 		code.append("\nreturn fragColor;\n")
 		code.append("}\n")

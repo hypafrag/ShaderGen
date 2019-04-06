@@ -51,8 +51,8 @@ extension SGMetalShaderGen: SGShaderIntrinsicsProtocol {
 		return SGGLSLShaderGen._clamp.call(x, l, h)
 	}
 
-	static let _sample2D = DoubleArgFunction("texture2D")
 	func sample2D(_ sampler: SGExpressionTokenProtocol, _ uv: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
-		return SGGLSLShaderGen._sample2D.call(sampler, uv)
+		let method = DoubleArgFunction("\(sampler)Tex.sample")
+		return method.call(sampler, uv)
 	}
 }

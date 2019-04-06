@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		7A227B422257C5EE00D9F311 /* TestShader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A227B412257C5EE00D9F311 /* TestShader.swift */; };
+		7A227B44225802F400D9F311 /* SGMetalScopes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A227B43225802F400D9F311 /* SGMetalScopes.swift */; };
 		7A36EB0F22480F8500C67507 /* SunShader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A36EB0E22480F8500C67507 /* SunShader.swift */; };
 		7A36EB1222496EDF00C67507 /* SGCSyntax+Vectors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A36EB1122496EDF00C67507 /* SGCSyntax+Vectors.swift */; };
 		7A36EB1422496F5300C67507 /* SGCSyntax+Operators.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A36EB1322496F5300C67507 /* SGCSyntax+Operators.swift */; };
@@ -47,6 +48,7 @@
 
 /* Begin PBXFileReference section */
 		7A227B412257C5EE00D9F311 /* TestShader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestShader.swift; sourceTree = "<group>"; };
+		7A227B43225802F400D9F311 /* SGMetalScopes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SGMetalScopes.swift; sourceTree = "<group>"; };
 		7A36EB0E22480F8500C67507 /* SunShader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunShader.swift; sourceTree = "<group>"; };
 		7A36EB1122496EDF00C67507 /* SGCSyntax+Vectors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SGCSyntax+Vectors.swift"; sourceTree = "<group>"; };
 		7A36EB1322496F5300C67507 /* SGCSyntax+Operators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SGCSyntax+Operators.swift"; sourceTree = "<group>"; };
@@ -116,6 +118,7 @@
 				7ACB3BAA224AB13300C1D1A3 /* SGMetalShaderGen+Syntax.swift */,
 				7ACB3BAB224AB13300C1D1A3 /* SGMetalSyntax.swift */,
 				7ACB3BA8224AB13300C1D1A3 /* SGMetalShaderCode.swift */,
+				7A227B43225802F400D9F311 /* SGMetalScopes.swift */,
 			);
 			path = Metal;
 			sourceTree = "<group>";
@@ -290,6 +293,7 @@
 				7AEDFF6022343587006C047C /* RenderModel.swift in Sources */,
 				7ACD4FE3223EE3F400DF06A3 /* SGShaderIntrinsicsProtocol.swift in Sources */,
 				7ACD4FE7223EFC9F00DF06A3 /* SGGLSLShaderGen+Syntax.swift in Sources */,
+				7A227B44225802F400D9F311 /* SGMetalScopes.swift in Sources */,
 				7A9979C722459505008DC9FE /* SGGLSLSyntax.swift in Sources */,
 				7A49E710224017D600E222D4 /* SGShaderGeneratorProtocol.swift in Sources */,
 				7ACB3BAC224AB13300C1D1A3 /* SGMetalShaderCode.swift in Sources */,

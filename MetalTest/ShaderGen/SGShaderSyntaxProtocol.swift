@@ -1,8 +1,19 @@
 import Foundation
 
+enum SGShaderValueType {
+	case Variable
+	case VertexAttribute
+	case FragmentAttribute
+	case Sampler
+}
+
 protocol SGShaderSyntaxProtocol {
+	var shaderSymbols: [SGSymbol: SGShaderValueType] { get }
+
 	func V(_ name: SGSymbol) -> SGAriphmeticExpressionTokenProtocol
+	func V(_ name: SGSymbol, _ type: SGShaderValueType) -> SGAriphmeticExpressionTokenProtocol
 	func VV(_ name: SGSymbol) -> SGVectorExpressionTokenProtocol
+	func VV(_ name: SGSymbol, _ type: SGShaderValueType) -> SGVectorExpressionTokenProtocol
 	func E(_ expr: String) -> SGAriphmeticExpressionTokenProtocol
 	func VAR(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol, _ value: Any) -> SGDeclaraionToken
 	func VAR(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol) -> SGDeclaraionToken

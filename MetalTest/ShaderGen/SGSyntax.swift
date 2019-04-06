@@ -56,8 +56,16 @@ protocol SGVectorExpressionTokenProtocol: SGVector4ExpressionTokenProtocol {
 
 }
 
-protocol SGTokenProtocol: CustomStringConvertible {
+class SGScopeId {
+	let parent: SGScopeId?
 
+	init(parent: SGScopeId? = nil) {
+		self.parent = parent
+	}
+}
+
+protocol SGTokenProtocol: CustomStringConvertible {
+	func string(for scope: SGScopeId?) -> String
 }
 
 class SGDeclaraionToken: SGTokenProtocol {
@@ -68,6 +76,10 @@ class SGDeclaraionToken: SGTokenProtocol {
 	}
 
 	var description: String {
+		return string(for: nil)
+	}
+
+	func string(for scope: SGScopeId?) -> String {
 		return decl
 	}
 }

@@ -13,6 +13,10 @@ class SGGLSLFunctionDeclarationToken: SGFunctionDeclarationTokenProtocol {
 	}
 
 	var description: String {
+		return string(for: nil)
+	}
+
+	func string(for scope: SGScopeId?) -> String {
 		return token
 	}
 }
@@ -29,6 +33,10 @@ class SGGLSLVoidFunctionDeclarationToken: SGFunctionDeclarationTokenProtocol {
 	}
 
 	var description: String {
+		return string(for: nil)
+	}
+
+	func string(for scope: SGScopeId?) -> String {
 		return token
 	}
 }

@@ -28,7 +28,9 @@ enum SGVaryingSemantics: Int {
 typealias SGSymbol = String
 
 extension SGSymbol: SGExpressionTokenProtocol {
-
+	func string(for scope: SGScopeId?) -> String {
+		return description
+	}
 }
 
 typealias SGVariableDeclaration = (SGPrecision, SGType, Any?)

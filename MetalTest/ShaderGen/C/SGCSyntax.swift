@@ -12,12 +12,20 @@ class SGCReturnExpressionToken: SGReturnExpressionTokenProtocol {
 	}
 
 	var description: String {
+		return string(for: nil)
+	}
+
+	func string(for scope: SGScopeId?) -> String {
 		return "return \(expr)"
 	}
 }
 
 class SGCExpressionToken: SGCExpressionTokenProtocol {
 	var description: String {
+		return string(for: nil)
+	}
+
+	func string(for scope: SGScopeId?) -> String {
 		return expr
 	}
 
@@ -30,6 +38,10 @@ class SGCExpressionToken: SGCExpressionTokenProtocol {
 
 class SGCVectorExpressionToken: SGVectorExpressionTokenProtocol, SGCExpressionTokenProtocol {
 	var description: String {
+		return string(for: nil)
+	}
+
+	func string(for scope: SGScopeId?) -> String {
 		return expr
 	}
 
@@ -51,8 +63,8 @@ class SGCParenthesesExpression: SGCExpressionToken {
 }
 
 class SGCScope: SGCLines, SGScopeProtocol {
-	override var description: String {
-		return "{\n\(SGCLines.linesToString(lines))}"
+	override func string(for scope: SGScopeId?) -> String {
+		return "{\n\(SGCLines.linesToString(lines, in: scope))}"
 	}
 }
 
@@ -63,16 +75,20 @@ class SGCLines: SGLinesProtocol {
 		self.lines = lines
 	}
 
-	fileprivate static func linesToString(_ lines: [SGTokenProtocol]) -> String {
+	fileprivate static func linesToString(_ lines: [SGTokenProtocol], in scope: SGScopeId? = nil) -> String {
 		return lines.map {
 			$0 is SGScopeProtocol || $0 is SGFunctionDeclarationTokenProtocol
-				? "\($0.description)\n"
-				: "\($0.description);\n"
+				? "\($0.string(for: scope))\n"
+				: "\($0.string(for: scope));\n"
 			}.joined()
 	}
 
 	var description: String {
-		return SGCLines.linesToString(lines)
+		return string(for: nil)
+	}
+
+	func string(for scope: SGScopeId?) -> String {
+		return SGCLines.linesToString(lines, in: scope)
 	}
 }
 

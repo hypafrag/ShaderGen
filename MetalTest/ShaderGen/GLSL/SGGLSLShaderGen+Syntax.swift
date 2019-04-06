@@ -2,11 +2,23 @@ import Foundation
 import simd
 
 extension SGGLSLShaderGen: SGShaderSyntaxProtocol {
+	var shaderSymbols: [SGSymbol: SGShaderValueType] {
+		return [:]
+	}
+
 	func V(_ name: SGSymbol) -> SGAriphmeticExpressionTokenProtocol {
 		return Expression(name)
 	}
 
+	func V(_ name: SGSymbol, _ type: SGShaderValueType) -> SGAriphmeticExpressionTokenProtocol {
+		return Expression(name)
+	}
+
 	func VV(_ name: SGSymbol) -> SGVectorExpressionTokenProtocol {
+		return VectorExpression(name)
+	}
+
+	func VV(_ name: SGSymbol, _ type: SGShaderValueType) -> SGVectorExpressionTokenProtocol {
 		return VectorExpression(name)
 	}
 

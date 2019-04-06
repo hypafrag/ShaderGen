@@ -12,8 +12,12 @@ class SGMetalFunctionDeclarationToken: SGFunctionDeclarationTokenProtocol {
 		token = "\(returnType) \(name)(\(args))"
 	}
 
-	var description: String {
+	func string(for scope: SGScopeId?) -> String {
 		return token
+	}
+
+	var description: String {
+		return string(for: nil)
 	}
 }
 
@@ -28,7 +32,11 @@ class SGMetalVoidFunctionDeclarationToken: SGFunctionDeclarationTokenProtocol {
 		token = "void \(name)(\(argsString))"
 	}
 
-	var description: String {
+	func string(for scope: SGScopeId?) -> String {
 		return token
+	}
+
+	var description: String {
+		return string(for: nil)
 	}
 }
