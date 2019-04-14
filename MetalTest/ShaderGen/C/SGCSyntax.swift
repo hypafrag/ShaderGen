@@ -132,3 +132,44 @@ class SGCTripleArgFunction: SGCFunctionToken, SGTripleArgFunctionProtocol {
 		return SGCExpressionToken("\(name)(\(args[0]), \(args[1]), \(args[2]))")
 	}
 }
+
+class SGCControlStructureToken: SGControlStructureTokenProtocol {
+	private let token: String
+
+	init(_ token: String) {
+		self.token = token
+	}
+
+	var description: String {
+		return string(for: nil)
+	}
+
+	func string(for scope: SGScopeId?) -> String {
+		return token
+	}
+}
+
+class SGCSyntax {
+	static func IF(_ expr: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol) -> SGLinesProtocol {
+		return SGCLines([
+			SGCControlStructureToken("if (\(expr))"),
+			scope
+		])
+	}
+
+	static func IF(_ expr: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol, ELSE elseScope: SGScopeProtocol) -> SGLinesProtocol {
+		return SGCLines([
+			SGCControlStructureToken("if (\(expr))"),
+			scope,
+			SGCControlStructureToken("else"),
+			elseScope
+		])
+	}
+
+	static func FOR(times: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol) -> SGLinesProtocol {
+		return SGCLines([
+			SGCControlStructureToken("for (int i = 0; i < \(times); i++)"),
+			scope
+		])
+	}
+}

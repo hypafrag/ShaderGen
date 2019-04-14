@@ -126,7 +126,15 @@ extension SGMetalShaderGen: SGShaderSyntaxProtocol {
 	}
 
 	func IF(_ expr: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol) -> SGLinesProtocol {
-		return L([])
+		return SGCSyntax.IF(expr, scope)
+	}
+
+	func IF(_ expr: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol, ELSE elseScope: SGScopeProtocol) -> SGLinesProtocol {
+		return SGCSyntax.IF(expr, scope, ELSE: elseScope)
+	}
+
+	func FOR(times: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol) -> SGLinesProtocol {
+		return SGCSyntax.FOR(times: times, scope)
 	}
 
 	var SGPosition: SGVectorExpressionTokenProtocol {

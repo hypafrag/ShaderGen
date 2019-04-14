@@ -217,11 +217,10 @@ class EyeShader: SGShader {
 
 			dir <- normalize(CV3(.medium, uv.x * aspect * fov, uv.y * fov, C(1.0))),
 			ray <- origin,
-			SGGLSLControlStructureToken("for(int i=0;i<15;i++)"),
-			S([
+			FOR(times: C(15), S([
 				d <- eye(ray),
 				ray <- ray + dir * d,
-			]),
+			])),
 
 			n <- normalize(sin(ray)),
 			e <- normalize(CV3(.medium, mouse.x * C(2.0) - C(1.0), mouse.y * C(2.0) - C(1.0), C(-1.0))) - n,

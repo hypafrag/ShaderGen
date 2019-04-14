@@ -35,8 +35,12 @@ protocol SGShaderSyntaxProtocol {
 	func P(_ expr: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
 	func L(_ lines: [SGTokenProtocol]) -> SGLinesProtocol
 	func S(_ lines: [SGTokenProtocol]) -> SGScopeProtocol
-	func RETURN(_ expr: SGAriphmeticExpressionTokenProtocol) -> SGReturnExpressionTokenProtocol
+
 	func IF(_ expr: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol) -> SGLinesProtocol
+	func IF(_ expr: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol, ELSE elseScope: SGScopeProtocol) -> SGLinesProtocol
+	func FOR(times: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol) -> SGLinesProtocol
+
+	func RETURN(_ expr: SGAriphmeticExpressionTokenProtocol) -> SGReturnExpressionTokenProtocol
 
 	var SGPosition: SGVectorExpressionTokenProtocol { get }
 	var SGFragPosition: SGVectorExpressionTokenProtocol { get }

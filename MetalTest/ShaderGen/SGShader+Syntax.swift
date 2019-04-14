@@ -101,6 +101,14 @@ extension SGShader: SGShaderSyntaxProtocol {
 		return generator.IF(expr, scope)
 	}
 
+	func IF(_ expr: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol, ELSE elseScope: SGScopeProtocol) -> SGLinesProtocol {
+		return generator.IF(expr, scope, ELSE: elseScope)
+	}
+
+	func FOR(times: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol) -> SGLinesProtocol {
+		return generator.FOR(times: times, scope)
+	}
+
 	var SGPosition: SGVectorExpressionTokenProtocol {
 		return generator.SGPosition
 	}
