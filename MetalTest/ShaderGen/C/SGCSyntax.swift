@@ -77,7 +77,7 @@ class SGCLines: SGLinesProtocol {
 
 	fileprivate static func linesToString(_ lines: [SGTokenProtocol], in scope: SGScopeId? = nil) -> String {
 		return lines.map {
-			$0 is SGScopeProtocol || $0 is SGFunctionDeclarationTokenProtocol
+			$0 is SGScopeProtocol || $0 is SGFunctionDeclarationTokenProtocol || $0 is SGControlStructureTokenProtocol || $0 is SGLinesProtocol
 				? "\($0.string(for: scope))\n"
 				: "\($0.string(for: scope));\n"
 			}.joined()
@@ -92,22 +92,42 @@ class SGCLines: SGLinesProtocol {
 	}
 }
 
-class SGCSingleArgFunction: SGSingleArgFunction, SGFunctionProtocol {
+class SGCFunctionToken: SGFunctionProtocol {
 	func call(_ args: SGExpressionTokenProtocol...) -> SGAriphmeticExpressionTokenProtocol {
+		return SGCExpressionToken("\(name)(\(args.map{$0.string(for: nil)}.joined(separator: ", ")))")
+	}
+
+	internal let name: SGSymbol
+
+	init(_ name: SGSymbol) {
+		self.name = name
+	}
+
+	var description: String {
+		return string(for: nil)
+	}
+
+	func string(for scope: SGScopeId?) -> String {
+		return name
+	}
+}
+
+class SGCSingleArgFunction: SGCFunctionToken, SGSingleArgFunctionProtocol {
+	override func call(_ args: SGExpressionTokenProtocol...) -> SGAriphmeticExpressionTokenProtocol {
 		assert(args.count == 1)
 		return SGCExpressionToken("\(name)(\(args[0]))")
 	}
 }
 
-class SGCDoubleArgFunction: SGDoubleArgFunction, SGFunctionProtocol {
-	func call(_ args: SGExpressionTokenProtocol...) -> SGAriphmeticExpressionTokenProtocol {
+class SGCDoubleArgFunction: SGCFunctionToken, SGDoubleArgFunctionProtocol {
+	override func call(_ args: SGExpressionTokenProtocol...) -> SGAriphmeticExpressionTokenProtocol {
 		assert(args.count == 2)
 		return SGCExpressionToken("\(name)(\(args[0]), \(args[1]))")
 	}
 }
 
-class SGCTripleArgFunction: SGTripleArgFunction, SGFunctionProtocol {
-	func call(_ args: SGExpressionTokenProtocol...) -> SGAriphmeticExpressionTokenProtocol {
+class SGCTripleArgFunction: SGCFunctionToken, SGTripleArgFunctionProtocol {
+	override func call(_ args: SGExpressionTokenProtocol...) -> SGAriphmeticExpressionTokenProtocol {
 		assert(args.count == 3)
 		return SGCExpressionToken("\(name)(\(args[0]), \(args[1]), \(args[2]))")
 	}

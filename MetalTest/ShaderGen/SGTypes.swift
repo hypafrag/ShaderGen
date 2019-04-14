@@ -10,7 +10,7 @@ enum SGType: Int {
 }
 
 typealias SGInt = Int
-typealias SGReal = Float
+typealias SGReal = Double
 typealias SGVec2 = (SGReal, SGReal)
 typealias SGVec3 = (SGReal, SGReal, SGReal)
 typealias SGVec4 = (SGReal, SGReal, SGReal, SGReal)

@@ -10,6 +10,12 @@ protocol SGAriphmeticExpressionTokenProtocol: SGExpressionTokenProtocol {
 	func multiply(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
 	func divide(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
 	func assign(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+
+	func less(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func more(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func equal(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func lessOrEqual(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
+	func moreOrEqual(rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol
 }
 
 func +(lhs: SGAriphmeticExpressionTokenProtocol, rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
@@ -35,6 +41,26 @@ func /(lhs: SGAriphmeticExpressionTokenProtocol, rhs: SGAriphmeticExpressionToke
 infix operator <-: AssignmentPrecedence
 func <-(lhs: SGAriphmeticExpressionTokenProtocol, rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
 	return lhs.assign(rhs: rhs)
+}
+
+func <(lhs: SGAriphmeticExpressionTokenProtocol, rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
+	return lhs.less(rhs: rhs)
+}
+
+func >(lhs: SGAriphmeticExpressionTokenProtocol, rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
+	return lhs.more(rhs: rhs)
+}
+
+func ==(lhs: SGAriphmeticExpressionTokenProtocol, rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
+	return lhs.equal(rhs: rhs)
+}
+
+func <=(lhs: SGAriphmeticExpressionTokenProtocol, rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
+	return lhs.lessOrEqual(rhs: rhs)
+}
+
+func >=(lhs: SGAriphmeticExpressionTokenProtocol, rhs: SGAriphmeticExpressionTokenProtocol) -> SGAriphmeticExpressionTokenProtocol {
+	return lhs.moreOrEqual(rhs: rhs)
 }
 
 protocol SGVector2ExpressionTokenProtocol: SGAriphmeticExpressionTokenProtocol {
@@ -84,6 +110,10 @@ class SGDeclaraionToken: SGTokenProtocol {
 	}
 }
 
+protocol SGControlStructureTokenProtocol: SGTokenProtocol {
+
+}
+
 protocol SGFunctionDeclarationTokenProtocol: SGTokenProtocol {
 
 }
@@ -92,16 +122,8 @@ protocol SGReturnExpressionTokenProtocol: SGTokenProtocol {
 
 }
 
-protocol SGFunctionProtocol {
+protocol SGFunctionProtocol: SGTokenProtocol {
 	func call(_ args: SGExpressionTokenProtocol...) -> SGAriphmeticExpressionTokenProtocol
-}
-
-class SGFunctionToken {
-	internal let name: SGSymbol
-
-	init(_ name: SGSymbol) {
-		self.name = name
-	}
 }
 
 protocol SGLinesProtocol: SGTokenProtocol {
@@ -112,15 +134,15 @@ protocol SGScopeProtocol: SGLinesProtocol {
 
 }
 
-class SGSingleArgFunction: SGFunctionToken {
+protocol SGSingleArgFunctionProtocol: SGFunctionProtocol {
 
 }
 
-class SGDoubleArgFunction: SGFunctionToken {
+protocol SGDoubleArgFunctionProtocol: SGFunctionProtocol {
 
 }
 
-class SGTripleArgFunction: SGFunctionToken {
+protocol SGTripleArgFunctionProtocol: SGFunctionProtocol {
 
 }
 

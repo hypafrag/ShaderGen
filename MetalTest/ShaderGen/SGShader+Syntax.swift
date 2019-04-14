@@ -41,7 +41,7 @@ extension SGShader: SGShaderSyntaxProtocol {
 		return generator.SAM(name)
 	}
 
-	func F(_ name: SGSymbol) -> SGFunctionToken {
+	func F(_ name: SGSymbol) -> SGFunctionProtocol {
 		return generator.F(name)
 	}
 
@@ -51,6 +51,10 @@ extension SGShader: SGShaderSyntaxProtocol {
 
 	func C(_ float: Float) -> SGAriphmeticExpressionTokenProtocol {
 		return generator.C(float)
+	}
+
+	func C(_ double: Double) -> SGAriphmeticExpressionTokenProtocol {
+		return generator.C(double)
 	}
 
 	func C(_ int: Int) -> SGAriphmeticExpressionTokenProtocol {
@@ -91,6 +95,10 @@ extension SGShader: SGShaderSyntaxProtocol {
 
 	func RETURN(_ expr: SGAriphmeticExpressionTokenProtocol) -> SGReturnExpressionTokenProtocol {
 		return generator.RETURN(expr)
+	}
+
+	func IF(_ expr: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol) -> SGLinesProtocol {
+		return generator.IF(expr, scope)
 	}
 
 	var SGPosition: SGVectorExpressionTokenProtocol {

@@ -27,19 +27,19 @@ extension SGGLSLShaderGen: SGShaderSyntaxProtocol {
 	}
 
 	func VAR(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol, _ value: Any) -> SGDeclaraionToken {
-		return SGDeclaraionToken(define(variable: name, with: (p, t, value)))
+		return SGDeclaraionToken(try! define(variable: name, with: (p, t, value)))
 	}
 
 	func VAR(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol) -> SGDeclaraionToken {
-		return SGDeclaraionToken(define(variable: name, with: (p, t, nil)))
+		return SGDeclaraionToken(try! define(variable: name, with: (p, t, nil)))
 	}
 
 	func SAM(_ name: SGSymbol) -> SGExpressionTokenProtocol {
 		return name
 	}
 
-	func F(_ name: SGSymbol) -> SGFunctionToken {
-		return SGFunctionToken(name)
+	func F(_ name: SGSymbol) -> SGFunctionProtocol {
+		return SGCFunctionToken(name)
 	}
 
 	func FUNC(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol, _ args: [(SGPrecision, SGType, SGSymbol)]) -> SGFunctionDeclarationTokenProtocol {
@@ -48,6 +48,10 @@ extension SGGLSLShaderGen: SGShaderSyntaxProtocol {
 
 	func C(_ float: Float) -> SGAriphmeticExpressionTokenProtocol {
 		return Expression("\(float)")
+	}
+
+	func C(_ double: Double) -> SGAriphmeticExpressionTokenProtocol {
+		return Expression("\(double)")
 	}
 
 	func C(_ int: Int) -> SGAriphmeticExpressionTokenProtocol {
@@ -88,6 +92,14 @@ extension SGGLSLShaderGen: SGShaderSyntaxProtocol {
 
 	func RETURN(_ expr: SGAriphmeticExpressionTokenProtocol) -> SGReturnExpressionTokenProtocol {
 		return ReturnExpression(expr as! Expression)
+	}
+
+	func IF(_ expr: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol) -> SGLinesProtocol {
+		let ifF = SingleArgFunction("if")
+		return Lines([
+			SGGLSLControlStructureToken(ifF.call(expr).string(for: nil)),
+			scope
+		])
 	}
 
 	var SGPosition: SGVectorExpressionTokenProtocol {

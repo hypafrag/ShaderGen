@@ -40,3 +40,19 @@ class SGGLSLVoidFunctionDeclarationToken: SGFunctionDeclarationTokenProtocol {
 		return token
 	}
 }
+
+class SGGLSLControlStructureToken: SGControlStructureTokenProtocol {
+	private let token: String
+
+	init(_ token: String) {
+		self.token = token
+	}
+
+	var description: String {
+		return string(for: nil)
+	}
+
+	func string(for scope: SGScopeId?) -> String {
+		return token
+	}
+}

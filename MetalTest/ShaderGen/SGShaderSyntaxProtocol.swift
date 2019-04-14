@@ -17,12 +17,13 @@ protocol SGShaderSyntaxProtocol {
 	func E(_ expr: String) -> SGAriphmeticExpressionTokenProtocol
 	func VAR(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol, _ value: Any) -> SGDeclaraionToken
 	func VAR(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol) -> SGDeclaraionToken
-	func F(_ name: SGSymbol) -> SGFunctionToken
+	func F(_ name: SGSymbol) -> SGFunctionProtocol
 	func FUNC(_ p: SGPrecision, _ t: SGType, _ name: SGSymbol, _ args: [(SGPrecision, SGType, SGSymbol)]) -> SGFunctionDeclarationTokenProtocol
 
 	func SAM(_ name: SGSymbol) -> SGExpressionTokenProtocol
 
 	func C(_ float: Float) -> SGAriphmeticExpressionTokenProtocol
+	func C(_ double: Double) -> SGAriphmeticExpressionTokenProtocol
 	func C(_ int: Int) -> SGAriphmeticExpressionTokenProtocol
 	func C(_ str: String) -> SGAriphmeticExpressionTokenProtocol
 
@@ -35,6 +36,7 @@ protocol SGShaderSyntaxProtocol {
 	func L(_ lines: [SGTokenProtocol]) -> SGLinesProtocol
 	func S(_ lines: [SGTokenProtocol]) -> SGScopeProtocol
 	func RETURN(_ expr: SGAriphmeticExpressionTokenProtocol) -> SGReturnExpressionTokenProtocol
+	func IF(_ expr: SGAriphmeticExpressionTokenProtocol, _ scope: SGScopeProtocol) -> SGLinesProtocol
 
 	var SGPosition: SGVectorExpressionTokenProtocol { get }
 	var SGFragPosition: SGVectorExpressionTokenProtocol { get }

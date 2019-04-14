@@ -37,15 +37,19 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 		}
 	}
 
-	internal func define(variable: SGSymbol, with decl: SGVariableDeclaration) -> String {
-		let (p, t, _) = decl
-		return "\(SGGLSLShaderGen.precision(p)) \(SGGLSLShaderGen.type(t)) \(variable)"
+	internal func define(variable: SGSymbol, with decl: SGVariableDeclaration) throws -> String {
+		let (p, t, v) = decl
+		if let v = v {
+			return "\(SGGLSLShaderGen.precision(p)) \(SGGLSLShaderGen.type(t)) \(variable) = \(try define(value: v, of: t))"
+		} else {
+			return "\(SGGLSLShaderGen.precision(p)) \(SGGLSLShaderGen.type(t)) \(variable)"
+		}
 	}
 
-	internal func define(attributes: SGVaryingsDeclaration) -> String {
+	internal func define(attributes: SGVaryingsDeclaration) throws -> String {
 		var result = ""
 		for (symbol, decl) in attributes {
-			result.append("attribute \(define(variable: symbol, with: (decl.0, decl.1, nil)));\n")
+			result.append("attribute \(try define(variable: symbol, with: (decl.0, decl.1, nil)));\n")
 		}
 		return result
 	}
@@ -58,18 +62,18 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 		return result
 	}
 
-	internal func define(varying: SGVaryingsDeclaration) -> String {
+	internal func define(varying: SGVaryingsDeclaration) throws -> String {
 		var result = ""
 		for (symbol, decl) in varying {
-			result.append("varying \(define(variable: symbol, with: (decl.0, decl.1, nil)));\n")
+			result.append("varying \(try define(variable: symbol, with: (decl.0, decl.1, nil)));\n")
 		}
 		return result
 	}
 
-	internal func define(uniforms: SGVariablesDeclaration) -> String {
+	internal func define(uniforms: SGVariablesDeclaration) throws -> String {
 		var result = ""
 		for (symbol, decl) in uniforms {
-			result.append("uniform \(define(variable: symbol, with: decl));\n")
+			result.append("uniform \(try define(variable: symbol, with: decl));\n")
 		}
 		return result
 	}
@@ -79,7 +83,7 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 			case .int:
 				return C(value as! Int).string(for: nil)
 			case .real:
-				return C(value as! Float).string(for: nil)
+				return C(value as! SGReal).string(for: nil)
 			case .vec2:
 				let vec2 = value as! SGVec2
 				return "vec2(\(vec2.0), \(vec2.1))"
@@ -104,17 +108,17 @@ class SGGLSLShaderGen: SGShaderGeneratorProtocol {
 		var code = "#version 100\n"
 
 		if !uniforms.isEmpty {
-			code.append(contentsOf: define(uniforms: uniforms))
+			code.append(contentsOf: try define(uniforms: uniforms))
 			code.append("\n")
 		}
 
 		if let attributes = attributes, !attributes.isEmpty {
-			code.append(contentsOf: define(attributes: attributes))
+			code.append(contentsOf: try define(attributes: attributes))
 			code.append("\n")
 		}
 
 		if !varyings.isEmpty {
-			code.append(contentsOf: define(varying: varyings))
+			code.append(contentsOf: try define(varying: varyings))
 			code.append("\n")
 		}
 

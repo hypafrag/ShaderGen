@@ -15,5 +15,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 		} catch let error {
 			NSLog("\(error)")
 		}
+
+		let glsl = EyeShader(generator: SGGLSLShaderGen())
+		let code = try! glsl.generate() as! SGGLSLShaderCode
+		do {
+			try code.fsCode.write(to: URL(fileURLWithPath: "/Users/hypafrag/Desktop/tex.glsl"), atomically: true, encoding: .utf8)
+		} catch let error {
+			NSLog("\(error)")
+		}
 	}
 }
